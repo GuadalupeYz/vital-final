@@ -29,11 +29,9 @@ class Turno(TimestampMixin, db.Model):
 
     @staticmethod
     def from_json(turno_json):
-        from datetime import datetime
-        paciente_id = turno_json.get("paciente_id")
-        fecha_str = turno_json.get("fecha")
-        fecha = datetime.strptime(fecha_str, "%d-%m-%Y").date() if fecha_str else None
+        from main.utils.validation import parse_date
+        # parse_date acepta YYYY-MM-DD (oficial) y DD-MM-YYYY; si no, 400 (antes era un 500)
         return Turno(
-            paciente_id=paciente_id,
-            fecha=fecha,
+            paciente_id=turno_json.get("paciente_id"),
+            fecha=parse_date(turno_json.get("fecha"), "fecha"),
         )

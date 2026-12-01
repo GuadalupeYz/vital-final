@@ -86,3 +86,12 @@ Respuesta siempre `{datos, resumen, fuente: "llm" | "local"}`. Las métricas se 
 
 - Columnas nuevas: `paciente.estado_acceso`, `paciente.motivo_suspension`, `profesional.tipo`, `profesional.descripcion`, `nota.progreso`. `main/migrations.py` las agrega con `ALTER TABLE ... ADD COLUMN` al iniciar la app solo si faltan (idempotente, no crea ni borra tablas).
 - `sh boot.sh --test-data` (puerto 5001, SQLite temporal, mails suprimidos): contraseña `solo-demo` para `admin@example.test`, `profesional@example.test`, `paciente@example.test` (validado, 3 planes), `pendiente@example.test` (espera validación), `suspendido.paciente@example.test` (suspendido por sesiones impagas), `suspendido@example.test` (profesional suspendido) y 11 profesionales más en Traumatología, Deportología, Postural y Neurológica. Las fixtures están en `backend/demo_data.py`.
+
+## Turnos, especialidades y admins (validación)
+
+- `POST /turnos` (admin): `{paciente_id, fecha}`, ambos obligatorios. `fecha` en `YYYY-MM-DD` (también `DD-MM-YYYY`). Paciente inexistente, fecha inválida o campos extra: 400. Respuesta 201.
+- `PUT /turno/<id>` (admin): whitelist `paciente_id, fecha`, con las mismas validaciones (400).
+- `GET /turnos`: ordenado por `fecha` ascendente y luego `id`.
+- `POST /especialidades` (admin): `{nombre, descripcion, profesional_id}`, todos obligatorios; profesional inexistente: 400. `PUT /especialidad/<id>`: whitelist `nombre, descripcion, profesional_id`, con las mismas validaciones.
+- `POST /admins` (admin): `{usuario_id}`; usuario inexistente: 400; usuario que ya tiene un rol: 409.
+- `PUT /admin/<id>`: siempre 400 (un admin no tiene campos propios; cambiar `usuario_id` convertiría a otra cuenta en administradora). Los datos personales se editan con `PUT /usuario/<id>`.
