@@ -38,6 +38,11 @@ describe('authGuard', () => {
     expect(localStorage.getItem('token')).toBeNull();
   });
 
+  it('lets an empleado into the recepción routes', () => {
+    login('empleado');
+    expect(run(['admin', 'empleado'])).toBe(true);
+  });
+
   it('allows access when the rol is permitted', () => {
     login('paciente');
     expect(run(['paciente'])).toBe(true);
@@ -47,6 +52,7 @@ describe('authGuard', () => {
     ['paciente', 'admin', '/home-paciente'],
     ['profesional', 'admin', '/mis-pacientes'],
     ['admin', 'paciente', '/panel-admin'],
+    ['empleado', 'profesional', '/gestion-pacientes'],
   ])('redirects a %s to its own start page when the route needs %s', (rol, requerido, inicio) => {
     login(rol);
     expect(router.serializeUrl(run([requerido]) as UrlTree)).toBe(inicio);

@@ -29,7 +29,7 @@
           textoCargando="Asignando..."
           textoCancelar="Volver al panel"
           cancelarClase="btn-bordo"
-          cancelarLink="/panel-admin"
+          [cancelarLink]="inicio"
           [cargando]="guardando()"
           [deshabilitado]="cargando()"
           clase="mt-2"

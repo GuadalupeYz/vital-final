@@ -59,7 +59,7 @@ body {
   backdrop-filter: blur(10px);
   padding-block: .5rem;
 }
-.vital-nav .nav-link { color: var(--vital-ink); }
+.vital-nav .nav-link { color: var(--vital-ink); white-space: nowrap; }
 .vital-nav .nav-link:hover,
 .vital-nav .nav-link.active { color: var(--vital-teal); font-weight: 700; }
 .dropdown-menu { border-color: var(--vital-border); box-shadow: 0 12px 28px rgba(29,27,32,.12); }

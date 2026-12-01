@@ -26,17 +26,22 @@ const MENUS: Record<Rol | 'publico', ItemMenu[]> = {
     { label: 'Tratamientos', link: '/listado-tratamientos' },
     { label: 'Ejercicios', link: '/ejercicios' },
   ],
+  empleado: [
+    { label: 'Pacientes', link: '/gestion-pacientes' },
+    { label: 'Turnos', link: '/asignar-turno' },
+  ],
   admin: [
     { label: 'Panel', link: '/panel-admin' },
     { label: 'Pacientes', link: '/gestion-pacientes' },
     { label: 'Profesionales', link: '/gestion-profesionales' },
+    { label: 'Empleados', link: '/gestion-empleados' },
     { label: 'Fichas', link: '/fichas-tratamiento' },
     { label: 'Resúmenes IA', link: '/resumenes' },
     { label: 'Turnos', link: '/asignar-turno' },
   ],
 };
 
-const ETIQUETA_ROL: Record<Rol, string> = { admin: 'Administración', profesional: 'Profesional', paciente: 'Paciente' };
+const ETIQUETA_ROL: Record<Rol, string> = { admin: 'Administración', profesional: 'Profesional', paciente: 'Paciente', empleado: 'Recepción' };
 
 @Component({
   selector: 'app-header',

@@ -7,7 +7,7 @@ from datetime import date, datetime, time, timedelta
 
 from main import db
 from main.models import (
-    UsuarioModel, AdminModel, PacienteModel, ProfesionalModel, EspecialidadModel, TurnoModel,
+    UsuarioModel, AdminModel, EmpleadoModel, PacienteModel, ProfesionalModel, EspecialidadModel, TurnoModel,
     FichaModel, PlanModel, NotaModel, EjercicioModel, PlanEjercicioModel, NotificacionModel,
 )
 from main.models.usuario import hash_password
@@ -69,6 +69,10 @@ def load_demo_data():
     # ---------- admin ----------
     admin_user = make_user("Admin Demo", "admin@example.test", stamp(ago(200)))
     db.session.add(AdminModel(usuario_id=admin_user.id))
+
+    # ---------- empleado (recepción) ----------
+    empleado_user = make_user("Recepción Demo", "empleado@example.test", stamp(ago(190)))
+    db.session.add(EmpleadoModel(usuario_id=empleado_user.id))
 
     # ---------- profesionales ----------
     def profesional(nombre, email, tipo, especialidades, descripcion, estado="activo"):

@@ -31,7 +31,7 @@ class Paciente(Resource):
     def get(self, id):
         paciente = db.session.query(PacienteModel).get_or_404(id)
         usuario = current_user
-        permitido = usuario.rol == "admin" or paciente.usuario_id == usuario.id
+        permitido = usuario.rol in ("admin", "empleado") or paciente.usuario_id == usuario.id
         if usuario.rol == "profesional":
             permitido = permitido or professional_has_patient(paciente.id)
         if not permitido:
@@ -60,7 +60,8 @@ class Paciente(Resource):
 
 
 class PacienteValidacion(Resource):
-    @role_required(["admin"])
+    # La validación la hace un empleado en la primera visita (o el admin).
+    @role_required(["admin", "empleado"])
     def put(self, id):
         paciente = db.session.query(PacienteModel).get_or_404(id)
         paciente.estado_validacion = "validado"
@@ -69,7 +70,7 @@ class PacienteValidacion(Resource):
 
 
 class PacienteAcceso(Resource):
-    @role_required(["admin", "profesional"])
+    @role_required(["admin", "profesional", "empleado"])
     def put(self, id):
         paciente = db.session.query(PacienteModel).get_or_404(id)
         if current_user.rol == "profesional" and not professional_has_patient(paciente.id):
@@ -83,7 +84,7 @@ class PacienteAcceso(Resource):
 
 
 class Pacientes(Resource):
-    @role_required(["admin", "profesional"])
+    @role_required(["admin", "profesional", "empleado"])
     def get(self):
         params = request.args
 

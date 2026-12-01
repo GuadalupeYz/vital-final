@@ -1,0 +1,90 @@
+<div class="container py-4">
+  <app-page-header titulo="GESTIÓN DE EMPLEADOS" subtitulo="Personal de recepción: valida pacientes, controla su acceso y asigna turnos." />
+  <div class="d-flex justify-content-end mb-3">
+    <button type="button" class="btn btn-crear btn-block-sm" [disabled]="creando()" (click)="abrirAlta()">
+      <i class="bi bi-plus-lg"></i> Nuevo empleado
+    </button>
+  </div>
+
+  @if (creando()) {
+    <form [formGroup]="form" (ngSubmit)="guardar()" class="card vital-card p-3 p-md-4 mb-3" novalidate>
+      <h2 class="h6 fw-bold">Nuevo empleado</h2>
+      <div class="row g-3">
+        <div class="col-12 col-md-6">
+          <app-form-field label="Nombre completo" forId="e-nombre" error="El nombre es obligatorio." [mostrarError]="invalido('nombre')">
+            <input class="form-control" id="e-nombre" formControlName="nombre" autocomplete="off" [class.is-invalid]="invalido('nombre')" />
+          </app-form-field>
+        </div>
+        <div class="col-12 col-md-6">
+          <app-form-field label="Email" forId="e-email" error="Ingresá un email válido." [mostrarError]="invalido('email')">
+            <input class="form-control" id="e-email" type="email" formControlName="email" autocomplete="off" [class.is-invalid]="invalido('email')" />
+          </app-form-field>
+        </div>
+        <div class="col-12 col-md-4">
+          <app-form-field label="Teléfono" forId="e-tel" error="Entre 8 y 15 dígitos (puede empezar con +)." [mostrarError]="invalido('telefono')">
+            <input class="form-control" id="e-tel" formControlName="telefono" inputmode="tel" [class.is-invalid]="invalido('telefono')" />
+          </app-form-field>
+        </div>
+        <div class="col-12 col-md-4">
+          <app-form-field label="DNI" forId="e-dni" error="7 u 8 dígitos, sin puntos." [mostrarError]="invalido('dni')">
+            <input class="form-control" id="e-dni" formControlName="dni" inputmode="numeric" [class.is-invalid]="invalido('dni')" />
+          </app-form-field>
+        </div>
+        <div class="col-12 col-md-4">
+          <app-form-field label="Contraseña inicial" forId="e-pass" error="Al menos 4 caracteres." [mostrarError]="invalido('contrasena')">
+            <input class="form-control" id="e-pass" type="password" formControlName="contrasena" autocomplete="new-password" [class.is-invalid]="invalido('contrasena')" />
+          </app-form-field>
+        </div>
+      </div>
+      @if (errorAlta(); as err) { <app-error-alert [mensaje]="err" clase="mt-3 mb-0" /> }
+      <app-form-actions textoEnviar="Crear empleado" [cargando]="guardando()" (cancelar)="creando.set(false)" />
+    </form>
+  }
+
+  @if (eliminando(); as e) {
+    <app-confirm-banner
+      [mensaje]="'¿Eliminar la cuenta de ' + e.nombre + '? Ya no va a poder iniciar sesión.'"
+      textoConfirmar="Eliminar empleado"
+      [deshabilitado]="guardando()"
+      (confirmar)="confirmarEliminar()"
+      (cancelar)="eliminando.set(null)"
+    />
+  }
+
+  <app-filter-bar [formGroup]="filtros" (filtrar)="filtrar()" (limpiar)="limpiar()">
+    <div class="col-12 col-md-6">
+      <label class="form-label" for="ge-q">Nombre o email</label>
+      <input id="ge-q" class="form-control" type="search" formControlName="q" />
+    </div>
+  </app-filter-bar>
+
+  @if (error(); as err) {
+    <app-error-alert [mensaje]="err" [reintentable]="true" textoReintentar="Volver a cargar" [deshabilitado]="cargando()" (reintentar)="cargar()" />
+  }
+
+  @if (cargando()) {
+    <app-loading-state mensaje="Cargando empleados..." />
+  } @else {
+    <app-table-card>
+      <tr table-head><th>EMPLEADO</th><th>EMAIL</th><th>TELÉFONO</th><th>DNI</th><th>ACCIONES</th></tr>
+      <ng-container table-body>
+        @for (e of empleados(); track e.id) {
+          <tr>
+            <td data-label="Empleado"><span class="fw-bold">{{ e.nombre }}</span></td>
+            <td data-label="Email"><span class="email-trunc" [title]="e.email">{{ e.email }}</span></td>
+            <td data-label="Teléfono">{{ e.usuario.telefono || '—' }}</td>
+            <td data-label="DNI">{{ e.usuario.dni || '—' }}</td>
+            <td class="celda-acciones">
+              <div class="acciones">
+                <button type="button" class="btn btn-bordo btn-sm" [disabled]="guardando()" (click)="eliminando.set(e)">Eliminar</button>
+              </div>
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="5" class="celda-vacia text-center">No hay empleados cargados.</td></tr>
+        }
+      </ng-container>
+    </app-table-card>
+    <app-paginador [page]="page()" [pages]="pages()" [total]="total()" [deshabilitado]="guardando()" etiqueta="Paginación de empleados" (cambiar)="cambiarPagina($event)" />
+  }
+</div>

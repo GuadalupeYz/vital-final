@@ -95,3 +95,21 @@ Respuesta siempre `{datos, resumen, fuente: "llm" | "local"}`. Las métricas se 
 - `POST /especialidades` (admin): `{nombre, descripcion, profesional_id}`, todos obligatorios; profesional inexistente: 400. `PUT /especialidad/<id>`: whitelist `nombre, descripcion, profesional_id`, con las mismas validaciones.
 - `POST /admins` (admin): `{usuario_id}`; usuario inexistente: 400; usuario que ya tiene un rol: 409.
 - `PUT /admin/<id>`: siempre 400 (un admin no tiene campos propios; cambiar `usuario_id` convertiría a otra cuenta en administradora). Los datos personales se editan con `PUT /usuario/<id>`.
+
+## Empleado (recepción)
+
+Rol `empleado`: personal administrativo que valida a los pacientes en su primera visita, controla su acceso y asigna turnos. **No ve datos clínicos**: en fichas, planes, notas y ejercicios de plan recibe listas vacías / 404, y no puede crear ni editar nada clínico (403).
+
+| Operación | Empleado |
+| --- | --- |
+| `GET /pacientes`, `GET /paciente/<id>` | Sí (todos, con datos de contacto) |
+| `PUT /paciente/<id>/validacion` | Sí |
+| `PUT /paciente/<id>/acceso` | Sí |
+| `GET/POST /turnos`, `GET/PUT/DELETE /turno/<id>` | Sí |
+| `PUT /paciente/<id>`, profesionales, empleados, usuarios, IA | 403 |
+
+- `POST /empleados` (admin): alta completa `{nombre, email, telefono, dni, contrasena}` (contraseña con hash). 201; 400 si falta un dato; 409 si email o DNI existen. También se puede crear con `POST /auth/register` y `rol: "empleado"` (token de admin).
+- `GET /empleados` (admin): filtro `q` (nombre o email), paginado.
+- `GET /empleado/<id>` (admin o el propio empleado), `PUT /empleado/<id>` (admin; datos personales), `DELETE /empleado/<id>` (admin; borra la cuenta completa).
+- Login y `/auth/me` devuelven `rol: "empleado"` y `empleado: {id}`. Cuenta demo: `empleado@example.test` / `solo-demo`.
+- `main/migrations.py` crea la tabla `empleado` en bases existentes que no la tengan.

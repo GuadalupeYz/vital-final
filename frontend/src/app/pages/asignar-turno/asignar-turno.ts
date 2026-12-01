@@ -6,6 +6,7 @@ import { FormActions } from '../../components/form-actions/form-actions';
 import { FormField } from '../../components/form-field/form-field';
 import { PageHeader } from '../../components/page-header/page-header';
 import { Paciente } from '../../models/clinica';
+import { AuthService } from '../../services/auth';
 import { PacienteService } from '../../services/pacientes';
 import { TurnoService } from '../../services/turnos';
 import { aFechaLocal, hoyIso, mensajeError } from '../../utils/formato';
@@ -24,6 +25,8 @@ export class AsignarTurno implements OnInit {
   private destroyRef = inject(DestroyRef);
   private fb = inject(FormBuilder);
 
+  /** Volver al inicio del rol (admin: panel; empleado: gestión de pacientes). */
+  inicio = inject(AuthService).rutaInicio();
   pacientes = signal<Paciente[]>([]);
   cargando = signal(true);
   guardando = signal(false);

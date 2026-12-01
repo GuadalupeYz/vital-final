@@ -26,14 +26,14 @@ class Turno(Resource):
         turno = scope(db.session.query(TurnoModel), TurnoModel, "turno").filter(TurnoModel.id == id).first_or_404()
         return turno.to_json(), 200
 
-    @role_required(["admin"])
+    @role_required(["admin", "empleado"])
     def put(self, id):
         turno = db.session.query(TurnoModel).get_or_404(id)
         apply_turno_fields(turno, json_body(CAMPOS_TURNO))
         db.session.commit()
         return turno.to_json(), 200
 
-    @role_required(["admin"])
+    @role_required(["admin", "empleado"])
     def delete(self, id):
         turno = db.session.query(TurnoModel).get_or_404(id)
         return delete_entity(turno, "Turno eliminado con éxito")
@@ -54,7 +54,7 @@ class Turnos(Resource):
         # orden fijo (próximo turno primero) para que la paginación sea estable
         return paginate_response(query.order_by(TurnoModel.fecha, TurnoModel.id), "turnos")
 
-    @role_required(["admin"])
+    @role_required(["admin", "empleado"])
     def post(self):
         data = json_body(CAMPOS_TURNO)
         for campo in CAMPOS_TURNO:

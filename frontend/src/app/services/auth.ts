@@ -3,14 +3,15 @@ import { Injectable, computed, inject, signal } from '@angular/core';
 import { Observable, tap } from 'rxjs';
 import { Bloqueo, EspecialidadCorta, EstadoAcceso, EstadoValidacion, TipoProfesional } from '../models/clinica';
 
-export type Rol = 'admin' | 'profesional' | 'paciente';
-const ROLES: Rol[] = ['admin', 'profesional', 'paciente'];
+export type Rol = 'admin' | 'profesional' | 'paciente' | 'empleado';
+const ROLES: Rol[] = ['admin', 'profesional', 'paciente', 'empleado'];
 
 /** Pantalla de inicio de cada rol. */
 export const INICIO_POR_ROL: Record<Rol, string> = {
   admin: '/panel-admin',
   profesional: '/mis-pacientes',
   paciente: '/home-paciente',
+  empleado: '/gestion-pacientes',
 };
 
 export interface PacienteSesion {
@@ -36,6 +37,7 @@ export interface SesionInfo {
   paciente?: PacienteSesion | null;
   profesional?: ProfesionalSesion | null;
   admin?: { id: number } | null;
+  empleado?: { id: number } | null;
 }
 
 export interface LoginResponse extends SesionInfo {

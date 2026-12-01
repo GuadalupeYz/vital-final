@@ -33,6 +33,12 @@ erDiagram
         datetime create_at
         datetime update_at
     }
+    Empleado {
+        int id_empleado PK
+        int id_usuario FK
+        datetime create_at
+        datetime update_at
+    }
     Turno {
         int id_turno PK
         int id_paciente FK
@@ -111,6 +117,7 @@ erDiagram
     usuario ||--|o Paciente : "es"
     usuario ||--|o Admin : "es"
     usuario ||--|o Profesional : "es"
+    usuario ||--|o Empleado : "es"
     Especialidad ||--}| Profesional : "agrupa"
     Turno }o--|| Paciente : "pertenece a"
     Paciente ||--|{ Ficha : "tiene"

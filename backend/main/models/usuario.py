@@ -21,7 +21,7 @@ class Usuario(TimestampMixin, db.Model):
     telefono = db.Column(db.String(20), nullable=False)
     dni = db.Column(db.String(10), nullable=False, unique=True)
 
-    # 1:1 con Admin, Paciente, Profesional
+    # 1:1 con Admin, Paciente, Profesional, Empleado
     admin = db.relationship(
         "Admin",
         back_populates="usuario",
@@ -44,6 +44,14 @@ class Usuario(TimestampMixin, db.Model):
         single_parent=True,
     )
 
+    empleado = db.relationship(
+        "Empleado",
+        back_populates="usuario",
+        uselist=False,
+        cascade="all, delete-orphan",
+        single_parent=True,
+    )
+
     # 1:N con Notificacion
     notificaciones = db.relationship(
         "Notificacion", back_populates="usuario", cascade="all, delete-orphan"
@@ -55,6 +63,8 @@ class Usuario(TimestampMixin, db.Model):
             return "admin"
         if self.profesional is not None:
             return "profesional"
+        if self.empleado is not None:
+            return "empleado"
         if self.paciente is not None:
             return "paciente"
         return None
@@ -93,6 +103,7 @@ class Usuario(TimestampMixin, db.Model):
             "paciente": self.paciente.to_json_estado() if self.paciente else None,
             "profesional": self.profesional.to_json_session() if self.profesional else None,
             "admin": {"id": self.admin.id} if self.admin else None,
+            "empleado": {"id": self.empleado.id} if self.empleado else None,
         }
 
     def to_json(self):

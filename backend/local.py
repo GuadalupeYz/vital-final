@@ -30,7 +30,7 @@ def main():
         with app.app_context():
             db.create_all()  # Solo esta SQLite nueva en TemporaryDirectory.
             load_demo_data()
-        print("DEMO (contraseña solo-demo): admin@example.test | profesional@example.test | paciente@example.test | "
+        print("DEMO (contraseña solo-demo): admin@example.test | empleado@example.test (recepción) | profesional@example.test | paciente@example.test | "
               "pendiente@example.test (espera validación) | suspendido.paciente@example.test (paciente suspendido) | "
               "suspendido@example.test (profesional suspendido)", flush=True)
     try:

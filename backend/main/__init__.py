@@ -96,6 +96,9 @@ def create_app():
         (resources.PlanEnviarEmailResource, "/plan/<int:id>/enviar-email"),
         # Público (sin autenticación)
         (resources.PublicStaffResource, "/public/staff"),
+        # Empleados (recepción)
+        (resources.EmpleadoResource, "/empleado/<id>"),
+        (resources.EmpleadosResource, "/empleados"),
         # Admins
         (resources.AdminResource, "/admin/<id>"),
         (resources.AdminsResource, "/admins"),

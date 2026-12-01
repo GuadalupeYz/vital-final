@@ -10,3 +10,4 @@ from .turno import Turno as TurnoModel
 from .plan_ejercicio import PlanEjercicio as PlanEjercicioModel
 from .ejercicio import Ejercicio as EjercicioModel
 from .nota import Nota as NotaModel
+from .empleado import Empleado as EmpleadoModel

@@ -2,7 +2,7 @@ from flask import Blueprint, jsonify
 from sqlalchemy.exc import IntegrityError
 from werkzeug.exceptions import HTTPException
 from .. import db
-from main.models import UsuarioModel, AdminModel, PacienteModel, ProfesionalModel
+from main.models import UsuarioModel, AdminModel, PacienteModel, ProfesionalModel, EmpleadoModel
 from flask_jwt_extended import create_access_token, verify_jwt_in_request, current_user, jwt_required
 from main.auth.decorators import suspended_professional_response
 from main.utils import mail
@@ -62,8 +62,8 @@ def register():
     data = json_body()
     rol = data.get("rol")
 
-    if rol not in ("admin", "paciente", "profesional"):
-        return {"message": "Rol inválido. Debe ser: admin, paciente o profesional"}, 400
+    if rol not in ("admin", "paciente", "profesional", "empleado"):
+        return {"message": "Rol inválido. Debe ser: admin, paciente, profesional o empleado"}, 400
 
     # El registro público solo crea pacientes. El alta de otros roles es administrativa.
     if rol != "paciente":
@@ -84,6 +84,8 @@ def register():
             entidad = AdminModel(usuario_id=usuario.id)
         elif rol == "paciente":
             entidad = PacienteModel(usuario_id=usuario.id)
+        elif rol == "empleado":
+            entidad = EmpleadoModel(usuario_id=usuario.id)
         else:
             entidad = ProfesionalModel(usuario_id=usuario.id, tipo=tipo)
 

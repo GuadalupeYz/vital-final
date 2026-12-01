@@ -45,6 +45,9 @@ def ficha_access():
 def scope(query, model, kind):
     if current_user.rol == "admin":
         return query
+    if current_user.rol == "empleado":
+        # Recepción: ve todos los turnos, pero ningún dato clínico (fichas, planes, notas).
+        return query if kind == "turno" else query.filter(false())
     condition = ficha_access()
     if kind == "ficha":
         return query.filter(condition)

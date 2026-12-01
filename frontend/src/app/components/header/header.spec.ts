@@ -78,4 +78,20 @@ describe('HeaderComponent session changes', () => {
     await fixture.whenStable();
     expect(collapse.classList).not.toContain('show');
   });
+
+  it('muestra el menú de recepción para el empleado', async () => {
+    auth.login('r@example.test', 'solo-test').subscribe();
+    http.expectOne(`${API_URL}/auth/login`).flush({
+      access_token: token({ rol: 'empleado', exp: Date.now() / 1000 + 3600 }),
+      usuario: { id: 5, nombre: 'Rocío', email: 'r@example.test' },
+    });
+    await fixture.whenStable();
+    const texto = fixture.nativeElement.textContent;
+    expect(texto).toContain('Pacientes');
+    expect(texto).toContain('Turnos');
+    expect(texto).toContain('Recepción');
+    expect(texto).not.toContain('Fichas');
+    expect(texto).not.toContain('Resúmenes IA');
+    expect(texto).not.toContain('Profesionales');
+  });
 });

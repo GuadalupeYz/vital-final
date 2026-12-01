@@ -14,6 +14,7 @@ import { NavCardItem } from '../../models/nav-card-item';
 export class PanelAdmin {
   secciones: NavCardItem[] = [
     { titulo: 'GESTIÓN DE PROFESIONALES', descripcion: 'Administrá los perfiles de los profesionales', link: '/gestion-profesionales', textoBoton: 'VER PROFESIONALES' },
+    { titulo: 'GESTIÓN DE EMPLEADOS', descripcion: 'Alta y baja del personal de recepción', link: '/gestion-empleados', textoBoton: 'VER EMPLEADOS' },
     { titulo: 'GESTIÓN DE PACIENTES', descripcion: 'Administrá el estado y acceso de los pacientes', link: '/gestion-pacientes', textoBoton: 'VER PACIENTES' },
     { titulo: 'FICHAS DE TRATAMIENTO', descripcion: 'Supervisá las fichas creadas por profesionales', link: '/fichas-tratamiento', textoBoton: 'VER FICHAS' },
     { titulo: 'TRATAMIENTOS', descripcion: 'Seguimiento de planes por paciente y profesional', link: '/listado-tratamientos', textoBoton: 'VER TRATAMIENTOS' },

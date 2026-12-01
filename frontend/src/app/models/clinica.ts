@@ -29,6 +29,24 @@ export interface Paciente {
   update_at: string;
 }
 
+/** Personal de recepción: valida pacientes, controla su acceso y asigna turnos. */
+export interface Empleado {
+  id: number;
+  nombre: string;
+  email: string;
+  usuario: UsuarioContacto;
+  create_at: string;
+  update_at: string;
+}
+
+export interface EmpleadoData {
+  nombre: string;
+  email: string;
+  telefono: string;
+  dni: string;
+  contrasena: string;
+}
+
 export type TipoProfesional = 'kinesiologo' | 'entrenador';
 export type EstadoProfesional = 'activo' | 'suspendido';
 

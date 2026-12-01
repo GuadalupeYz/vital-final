@@ -26,5 +26,7 @@ from .ejercicio import Ejercicio as EjercicioResource
 from .ejercicio import Ejercicios as EjerciciosResource
 from .nota import Nota as NotaResource
 from .nota import Notas as NotasResource
+from .empleado import Empleado as EmpleadoResource
+from .empleado import Empleados as EmpleadosResource
 from .ia import IAEspecialidadResource, IAPacientesEstancadosResource, IAInformeProfesionalesResource
 
