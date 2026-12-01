@@ -61,7 +61,7 @@ Si no está validado, `motivo` es siempre `pendiente_validacion` (tiene priorida
 - `POST /planes` (admin, profesional dueño de la ficha; 403 si es ajena): `{ficha_id, nombre, duracion_semanas, fecha_inicio, descripcion?, fecha_fin? (default inicio + semanas), activo?, ejercicios?: [{ejercicio_id, series, repeticiones}], enviar_email?: true}`. Todo o nada. Respuesta 201 = plan + `email: {enviado: bool, motivo: null | "pendiente_validacion" | "suspendido" | "error_envio"}`.
 - `PUT /plan/<id>` (whitelist `nombre, descripcion, duracion_semanas, fecha_inicio, fecha_fin, activo`) y `DELETE /plan/<id>`: admin o profesional dueño.
 - `POST /plan/<id>/enviar-email` (admin o profesional dueño): envía la plantilla `mail/plan` al email del paciente y crea una `Notificacion` (`tipo: "plan"`). 200 `{message, enviado: true}`; 409 si el paciente no está validado o está suspendido (`motivo`); 502 si falla el SMTP. Con `MAIL_SUPPRESS_SEND` (modo demo) se loguea y responde ok.
-- `POST/PUT/DELETE /planes_ejercicio` y `/plan_ejercicio/<id>`: admin o profesional dueño. POST `{plan_id, ejercicio_id, series, repeticiones}`; PUT whitelist `ejercicio_id, series, repeticiones` (enteros >= 1).
+- `POST/PUT/DELETE /planes_ejercicio` y `/plan_ejercicio/<id>`: admin o profesional dueño. POST `{plan_id, ejercicio_id, series, repeticiones}`; PUT whitelist `ejercicio_id, series, repeticiones`. Límites (iguales al formulario de Angular): `series` 1 a 99, `repeticiones` 1 a 999, `duracion_semanas` 1 a 104.
 
 ## Notas de evolución
 

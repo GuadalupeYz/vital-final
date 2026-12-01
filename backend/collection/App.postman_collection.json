@@ -43,7 +43,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"nombre\": \"joaco\",\n    \"email\": \"joacobasile@gmail.com\",\n    \"contrasena\": \"1234\",\n    \"telefono\": \"261912304\",\n    \"dni\": \"50505050\",\n    \"rol\": \"admin\"\n}",
+              "raw": "{\n    \"nombre\": \"Paciente Nuevo\",\n    \"email\": \"nuevo.paciente@example.test\",\n    \"contrasena\": \"1234\",\n    \"telefono\": \"2615550123\",\n    \"dni\": \"40111222\",\n    \"rol\": \"paciente\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -70,7 +70,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"nombre\": \"joaco basile\",\n    \"email\": \"joacobasile@gmail.com\",\n    \"contrasena\": \"1234567\",\n    \"telefono\": \"261912304\",\n    \"dni\": \"49111222\"\n}",
+              "raw": "{\n    \"nombre\": \"Paciente Nuevo\",\n    \"email\": \"nuevo.paciente@example.test\",\n    \"contrasena\": \"1234567\",\n    \"telefono\": \"2615550123\",\n    \"dni\": \"40111222\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -115,7 +115,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"email\": \"joacobasile@gmail.com\",\n    \"contrasena\": \"1234\"\n}",
+              "raw": "{\n    \"email\": \"admin@example.test\",\n    \"contrasena\": \"solo-demo\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -133,7 +133,20 @@
               ]
             }
           },
-          "response": []
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Guarda el token del login para el resto de los pedidos (Authorization: Bearer {{token}})",
+                  "const body = pm.response.json();",
+                  "if (body.access_token) { pm.collectionVariables.set('token', body.access_token); }"
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -464,6 +477,199 @@
                 "admin",
                 "1"
               ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Empleado",
+      "item": [
+        {
+          "name": "List empleado",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/empleados?page=1&q=recep",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "empleados"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "q",
+                  "value": "recep"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create empleado",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/empleados",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "empleados"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nombre\": \"Laura Recepción\",\n    \"email\": \"laura@example.test\",\n    \"telefono\": \"2615550099\",\n    \"dni\": \"31222333\",\n    \"contrasena\": \"solo-demo\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get empleado",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/empleado/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "empleado",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update empleado",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/empleado/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "empleado",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"telefono\": \"2615550100\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete empleado",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/empleado/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "empleado",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login empleado (demo)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/auth/login",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"empleado@example.test\",\n    \"contrasena\": \"solo-demo\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Empleado valida paciente",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/paciente/2/validacion",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "paciente",
+                "2",
+                "validacion"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Empleado asigna turno",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/turnos",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "turnos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"paciente_id\": 1,\n    \"fecha\": \"2027-02-02\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           },
           "response": []
@@ -1844,7 +2050,7 @@
     "bearer": [
       {
         "key": "token",
-        "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6ZmFsc2UsImlhdCI6MTc3ODgxODUwNSwianRpIjoiZWYwYTcxMjUtZTk2Yy00Y2NjLTgzNzQtYTQzM2EyMDJlNGMxIiwidHlwZSI6ImFjY2VzcyIsInN1YiI6IjIiLCJuYmYiOjE3Nzg4MTg1MDUsImNzcmYiOiI4NjI3OGQ5Yy1jYzY3LTRlNjYtYTViNi02Mzg0ZTFlY2U2YWEiLCJleHAiOjE3Nzg5OTEzMDUsInJvbCI6ImFkbWluIiwiaWQiOjIsImVtYWlsIjoiam9hY29iYXNpbGVAZ21haWwuY29tIn0.Ee4ULlrCNW8gVZ2Tr_a23lxa3q4CVV7hMhpHuMr9ikU",
+        "value": "{{token}}",
         "type": "string"
       }
     ]
@@ -1871,6 +2077,18 @@
           ""
         ]
       }
+    }
+  ],
+  "variable": [
+    {
+      "key": "url",
+      "value": "http://127.0.0.1:5001",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
     }
   ]
 }

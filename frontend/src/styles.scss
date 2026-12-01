@@ -1,5 +1,7 @@
 /* You can add global styles to this file, and also import other style files */
 
+// Bootstrap se importa con @import como se vio en clase. Sass marca @import como deprecado;
+// esa advertencia se silencia en angular.json (stylePreprocessorOptions.sass.silenceDeprecations).
 @import 'bootstrap/scss/bootstrap';
 @import 'bootstrap-icons/font/bootstrap-icons.css';
 

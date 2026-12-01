@@ -1,8 +1,9 @@
 from .. import db
 from .mixins import TimestampMixin
 
-SERIES_RANGE = (1, 1000)
-REPETICIONES_RANGE = (1, 1000)
+# Mismos límites que el formulario de planes de Angular (plan-form.ts)
+SERIES_RANGE = (1, 99)
+REPETICIONES_RANGE = (1, 999)
 
 
 class PlanEjercicio(TimestampMixin, db.Model):

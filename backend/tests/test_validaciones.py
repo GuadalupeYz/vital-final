@@ -69,6 +69,21 @@ class EspecialidadValidationTests(BaseCase):
                 self.assertEqual(self.req("POST", "/especialidades", json=payload).status_code, 400)
 
 
+class LimitesPlanTests(BaseCase):
+    """Los límites del backend son los mismos que los del formulario de Angular (plan-form.ts)."""
+
+    def test_series_repeticiones_y_semanas(self):
+        base = {"ficha_id": 1, "nombre": "Plan", "fecha_inicio": "2027-01-01", "enviar_email": False}
+        ok = {**base, "duracion_semanas": 104, "ejercicios": [{"ejercicio_id": 1, "series": 99, "repeticiones": 999}]}
+        self.assertEqual(self.req("POST", "/planes", json=ok).status_code, 201)
+        for cambio in [{"duracion_semanas": 105},
+                       {"ejercicios": [{"ejercicio_id": 1, "series": 100, "repeticiones": 10}]},
+                       {"ejercicios": [{"ejercicio_id": 1, "series": 3, "repeticiones": 1000}]}]:
+            with self.subTest(cambio=cambio):
+                self.assertEqual(self.req("POST", "/planes", json={**ok, **cambio}).status_code, 400)
+        self.assertEqual(self.req("PUT", "/plan_ejercicio/1", json={"series": 100}).status_code, 400)
+
+
 class AdminValidationTests(BaseCase):
     def test_put_no_permite_cambiar_usuario_id(self):
         res = self.req("PUT", "/admin/1", json={"usuario_id": 4})

@@ -39,7 +39,7 @@ def apply_plan_fields(plan, data):
     if "descripcion" in data:
         plan.descripcion = text(data, "descripcion", 200, required=False, default="") or ""
     if "duracion_semanas" in data:
-        plan.duracion_semanas = integer(data["duracion_semanas"], "duracion_semanas", 1, 520)
+        plan.duracion_semanas = integer(data["duracion_semanas"], "duracion_semanas", 1, 104)  # igual que plan-form.ts
     if "fecha_inicio" in data:
         plan.fecha_inicio = parse_date(data["fecha_inicio"], "fecha_inicio")
     if data.get("fecha_fin") is not None:

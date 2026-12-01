@@ -6,7 +6,9 @@ from flask_jwt_extended import JWTManager, verify_jwt_in_request, get_current_us
 from flask_mail import Mail
 from flask_cors import CORS
 from datetime import timedelta
+from sqlalchemy.exc import LegacyAPIWarning
 import os
+import warnings
 
 # iniciamos la base de datos
 db = SQLAlchemy()
@@ -18,6 +20,10 @@ mail = Mail()
 
 # inicializando la app flask
 def create_app():
+    # Las consultas usan db.session.query(Modelo).get(id) / get_or_404(id), como en la Clase 4.
+    # SQLAlchemy 2 las marca como "legacy" (siguen funcionando); se silencia solo esa advertencia.
+    warnings.filterwarnings("ignore", category=LegacyAPIWarning)
+
     app = Flask(__name__)
     api = JWTApi()
 
