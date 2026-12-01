@@ -444,7 +444,8 @@ class IATests(BaseCase):
 
     def test_llm_summary_receives_only_aggregated_metrics(self):
         fake = MagicMock()
-        fake.chat.completions.create.return_value.choices = [MagicMock(message=MagicMock(content="Resumen del modelo."))]
+        fake.chat.completions.create.return_value.choices = [
+            MagicMock(message=MagicMock(content=json.dumps({"resumen": "Resumen del modelo."})))]
         with patch.dict(os.environ, LLM_ENV), patch("main.resources.ia.get_llm_client", return_value=fake):
             res = self.req("GET", "/ia/pacientes-estancados?dias=7")
         self.assertEqual((res.json["fuente"], res.json["resumen"]), ("llm", "Resumen del modelo."))
@@ -452,6 +453,18 @@ class IATests(BaseCase):
         for privado in ("Usuario 5", "u5@example.test", "70000005", "Dx"):
             self.assertNotIn(privado, prompt)
         self.assertIn("U. 5.", prompt)  # iniciales
+        # modo JSON forzado (TP-IA punto 3)
+        self.assertEqual(fake.chat.completions.create.call_args.kwargs["response_format"], {"type": "json_object"})
+
+    def test_llm_answer_that_is_not_the_expected_json_falls_back_to_local(self):
+        for content in ("texto suelto, no JSON", "[1, 2]", json.dumps({"otro": "x"}), json.dumps({"resumen": "  "}), None):
+            fake = MagicMock()
+            fake.chat.completions.create.return_value.choices = [MagicMock(message=MagicMock(content=content))]
+            with self.subTest(content=content), patch.dict(os.environ, LLM_ENV), \
+                    patch("main.resources.ia.get_llm_client", return_value=fake):
+                res = self.req("GET", "/ia/especialidad-demandada")
+                self.assertEqual((res.status_code, res.json["fuente"]), (200, "local"))
+                self.assertTrue(res.json["resumen"])
 
     def test_llm_failure_falls_back_to_local_without_leaking_error(self):
         fake = MagicMock()

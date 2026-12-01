@@ -1,6 +1,8 @@
 """Panel de IA (solo admin). Las métricas se calculan con SQL; el LLM (si está configurado) solo
-redacta un resumen a partir de ellas. Si no hay configuración o el LLM falla, se genera un resumen
-local determinístico. Siempre se responde {datos, resumen, fuente: 'llm' | 'local'}."""
+redacta un resumen a partir de ellas, en modo JSON (response_format json_object) con la forma
+{"resumen": "<texto>"}. Si no hay configuración, el LLM falla o la respuesta no respeta esa forma,
+se genera un resumen local determinístico. Siempre se responde {datos, resumen, fuente: 'llm' | 'local'}."""
+import json
 import logging
 import os
 from flask import request
@@ -32,15 +34,28 @@ SYSTEM_PROMPT = (
     "métricas JSON que recibís. No inventes datos que no estén en las métricas, no hagas diagnósticos "
     "clínicos y no agregues datos personales. Escribí las fechas como dd-mm-aaaa (los meses como mm-aaaa), "
     "respetá singular y plural (\"1 ficha\", \"2 fichas\") y dejá un espacio después de los dos puntos. "
-    "Respondé solo con el texto del resumen."
+    "Respondé exclusivamente con un objeto JSON con esta forma exacta: "
+    '{"resumen": "<texto del resumen>"}'
 )
 
 
+def parse_llm_json(content):
+    """Extrae el resumen del JSON devuelto por el modelo. None si no es JSON válido o no tiene la forma pedida."""
+    try:
+        data = json.loads(content)
+    except (TypeError, ValueError):
+        return None
+    resumen = data.get("resumen") if isinstance(data, dict) else None
+    if isinstance(resumen, str) and resumen.strip():
+        return resumen.strip()[:2000]
+    return None
+
+
 def llm_summary(titulo, metricas):
-    """Devuelve el resumen del LLM o None si no está configurado / falla / tarda más de 20 s."""
+    """Devuelve el resumen del LLM o None si no está configurado / falla / tarda más de 20 s /
+    no responde el JSON pedido."""
     if not llm_configured():
         return None
-    import json
 
     try:
         response = get_llm_client().chat.completions.create(
@@ -49,13 +64,16 @@ def llm_summary(titulo, metricas):
                 {"role": "system", "content": SYSTEM_PROMPT},
                 {"role": "user", "content": f"{titulo}\n\nMétricas:\n{json.dumps(metricas, ensure_ascii=False)}"},
             ],
+            # Modo JSON del gateway (SDK de OpenAI): obliga al modelo a devolver JSON válido.
+            response_format={"type": "json_object"},
             temperature=0.2,
             max_tokens=700,
             timeout=LLM_TIMEOUT_SECONDS,
         )
-        content = response.choices[0].message.content
-        if isinstance(content, str) and content.strip():
-            return content.strip()[:2000]
+        resumen = parse_llm_json(response.choices[0].message.content)
+        if resumen is None:
+            log.warning("El LLM no devolvió el JSON esperado; se usa el resumen local")
+        return resumen
     except Exception as e:  # nunca se devuelve el detalle al cliente
         log.warning("LLM no disponible (%s); se usa el resumen local", type(e).__name__)
     return None
