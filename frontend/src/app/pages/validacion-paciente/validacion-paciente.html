@@ -1,0 +1,65 @@
+<div class="container py-4">
+  <app-page-header
+    titulo="VER DATOS"
+    subtitulo="Validación de paciente"
+    descripcion="Verificá los datos del paciente antes de habilitar su cuenta."
+    [centrado]="true"
+    tituloClase="fw-bold h2"
+  />
+  <div class="row justify-content-center mt-3">
+    <div class="col-12 col-lg-7">
+      @if (cargando()) {
+        <app-loading-state mensaje="Cargando paciente..." [centrado]="true" />
+      } @else if (paciente(); as p) {
+        <section class="card vital-card p-3 p-md-5">
+          <h2 class="h4">{{ p.nombre }}</h2>
+          <dl class="row g-3 mt-1">
+            <div class="col-12 col-sm-6">
+              <dt class="vital-label">DNI</dt>
+              <dd><span class="field-read">{{ p.usuario.dni || '—' }}</span></dd>
+            </div>
+            <div class="col-12 col-sm-6">
+              <dt class="vital-label">EMAIL</dt>
+              <dd><span class="field-read texto-corto">{{ p.usuario.email }}</span></dd>
+            </div>
+            <div class="col-12 col-sm-6">
+              <dt class="vital-label">TELÉFONO</dt>
+              <dd><span class="field-read">{{ p.usuario.telefono || '—' }}</span></dd>
+            </div>
+            <div class="col-12 col-sm-6">
+              <dt class="vital-label">VALIDACIÓN</dt>
+              <dd>
+                <app-paciente-estado-badge tipo="validacion" [estadoValidacion]="p.estado_validacion" textoPendiente="Pendiente de validación" />
+              </dd>
+            </div>
+            <div class="col-12 col-sm-6">
+              <dt class="vital-label">ACCESO</dt>
+              <dd>
+                <app-paciente-estado-badge tipo="acceso" [estadoAcceso]="p.estado_acceso" [motivoSuspension]="p.motivo_suspension" prefijoMotivo="Motivo: " />
+              </dd>
+            </div>
+            <div class="col-12 col-sm-6">
+              <dt class="vital-label">REGISTRO</dt>
+              <dd><span class="field-read">{{ p.create_at | date: 'dd-MM-yyyy HH:mm' }}</span></dd>
+            </div>
+          </dl>
+          @if (exito()) { <div class="alert alert-success" role="status">{{ exito() }}</div> }
+          @if (error(); as err) { <app-error-alert [mensaje]="err" /> }
+          <app-form-actions
+            textoCancelar="Volver al listado"
+            cancelarClase="btn-ver"
+            cancelarLink="/gestion-pacientes"
+            [textoEnviar]="p.estado_validacion !== 'validado' ? 'Habilitar cuenta' : null"
+            textoCargando="Habilitando..."
+            tipoEnviar="button"
+            [cargando]="guardando()"
+            (confirmar)="habilitar()"
+          />
+        </section>
+      } @else {
+        @if (error(); as err) { <app-error-alert [mensaje]="err" /> }
+        <a class="btn btn-ver" routerLink="/gestion-pacientes">Volver al listado</a>
+      }
+    </div>
+  </div>
+</div>

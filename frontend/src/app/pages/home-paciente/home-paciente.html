@@ -1,0 +1,27 @@
+<div class="container py-4">
+  <h1 class="text-center fw-normal h2">Hola{{ auth.nombre() ? ' ' + auth.nombre() : '' }}.<br />¡Bienvenido a tu espacio personal!</h1>
+  @if (cargando()) { <app-loading-state mensaje="Cargando tu estado..." [centrado]="true" [spinner]="false" /> }
+  @if (error()) {
+    <app-error-alert mensaje="No se pudo actualizar el estado de tu cuenta." [reintentable]="true" (reintentar)="cargarPerfil()" />
+  }
+  @if (auth.paciente(); as p) {
+    <app-aviso-acceso [motivo]="p.bloqueo" [motivoSuspension]="p.motivo_suspension" />
+  }
+  <div class="row g-3 g-lg-4 mt-2 align-items-stretch">
+    <div class="col-12 col-lg-3">
+      <h2 class="vital-title h5 mt-lg-5">¿Qué querés consultar?</h2>
+      <p>Desde acá podés consultar tus planes de rehabilitación y mantenerte al día con las indicaciones de tus profesionales.</p>
+    </div>
+    @for (acceso of accesos; track acceso.link) {
+      <div class="col-12 col-md-4 col-lg-3">
+        <app-nav-card
+          [titulo]="acceso.titulo"
+          [descripcion]="acceso.descripcion"
+          [link]="acceso.link"
+          [textoBoton]="acceso.textoBoton"
+          [icono]="acceso.icono"
+        />
+      </div>
+    }
+  </div>
+</div>

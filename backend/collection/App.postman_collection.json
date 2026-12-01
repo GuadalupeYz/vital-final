@@ -1,0 +1,1876 @@
+{
+  "info": {
+    "_postman_id": "23bbbf6b-5182-46f2-80b5-aa70944b5119",
+    "name": "App",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "53343840"
+  },
+  "item": [
+    {
+      "name": "Usuario",
+      "item": [
+        {
+          "name": "List usuario",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/usuarios?page=2&per_page=1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "usuarios"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "2"
+                },
+                {
+                  "key": "per_page",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nombre\": \"joaco\",\n    \"email\": \"joacobasile@gmail.com\",\n    \"contrasena\": \"1234\",\n    \"telefono\": \"261912304\",\n    \"dni\": \"50505050\",\n    \"rol\": \"admin\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/auth/register",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update usuario",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nombre\": \"joaco basile\",\n    \"email\": \"joacobasile@gmail.com\",\n    \"contrasena\": \"1234567\",\n    \"telefono\": \"261912304\",\n    \"dni\": \"49111222\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/usuario/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "usuario",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete usuario",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/usuario/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "usuario",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"joacobasile@gmail.com\",\n    \"contrasena\": \"1234\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/auth/login",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Profesional",
+      "item": [
+        {
+          "name": "List profesional",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/profesionales",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "profesionales"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create profesional",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"usuario_id\": 1,\n    \"estado\": \"activo\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/profesionales",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "profesionales"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get profesional",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/profesional/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "profesional",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update profesional",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"usuario_id\": 1,\n    \"estado\": \"inactivo\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/profesional/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "profesional",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete profesional",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/profesional/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "profesional",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Paciente",
+      "item": [
+        {
+          "name": "List paciente",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/pacientes",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "pacientes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create paciente",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"usuario_id\": 2,\n    \"estado_validacion\": \"espera_validacion\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/pacientes",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "pacientes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get paciente",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/paciente/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "paciente",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update paciente",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"usuario_id\": 1,\n    \"estado_validacion\": \"validado\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/paciente/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "paciente",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete paciente",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/paciente/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "paciente",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "List admin",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/admins",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "admins"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create admin",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"usuario_id\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/admins",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "admins"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get admin",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/admin/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "admin",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update admin",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"usuario_id\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/admin/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "admin",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete admin",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/admin/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "admin",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Ficha",
+      "item": [
+        {
+          "name": "List ficha",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/fichas",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "fichas"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create ficha",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"paciente_id\": 1,\n    \"profesional_id\": 1,\n    \"diagnostico\": \"Dolor lumbar\",\n    \"motivo_consulta\": \"Rehabilitacion post quirurgica\",\n    \"antecedentes\": \"Cirugia de columna 2023\",\n    \"estado\": \"activa\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/fichas",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "fichas"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get ficha",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/ficha/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "ficha",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update ficha",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"diagnostico\": \"Dolor lumbar leve\",\n    \"motivo_consulta\": \"Rehabilitacion\",\n    \"antecedentes\": \"Cirugia 2023\",\n    \"estado\": \"activa\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/ficha/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "ficha",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete ficha",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/ficha/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "ficha",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Plan",
+      "item": [
+        {
+          "name": "List plan",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/planes",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "planes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create plan",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"ficha_id\": 1,\n    \"nombre\": \"Plan rehabilitacion lumbar\",\n    \"descripcion\": \"Plan de 4 semanas para fortalecimiento\",\n    \"duracion_semanas\": 4,\n    \"fecha_inicio\": \"06-05-2026\",\n    \"fecha_fin\": \"03-06-2026\",\n    \"activo\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/planes",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "planes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get plan",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/plan/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "plan",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update plan",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nombre\": \"Plan rehabilitacion lumbar v2\",\n    \"descripcion\": \"Plan actualizado\",\n    \"duracion_semanas\": 6,\n    \"fecha_inicio\": \"06-05-2026\",\n    \"fecha_fin\": \"17-06-2026\",\n    \"activo\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/plan/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "plan",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete plan",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/plan/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "plan",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Plan Ejercicio",
+      "item": [
+        {
+          "name": "List plan_ejercicio",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/planes_ejercicio",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "planes_ejercicio"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create plan_ejercicio",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"plan_id\": 1,\n    \"ejercicio_id\": 1,\n    \"series\": 3,\n    \"repeticiones\": 12\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/planes_ejercicio",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "planes_ejercicio"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get plan_ejercicio",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/plan_ejercicio/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "plan_ejercicio",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update plan_ejercicio",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"series\": 4,\n    \"repeticiones\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/plan_ejercicio/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "plan_ejercicio",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete plan_ejercicio",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/plan_ejercicio/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "plan_ejercicio",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Ejercicio",
+      "item": [
+        {
+          "name": "List ejercicio",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/ejercicios",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "ejercicios"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create ejercicio",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nombre\": \"Puente de gluteos\",\n    \"descripcion\": \"Ejercicio para fortalecer gluteos y lumbar\",\n    \"instrucciones\": \"Acostado boca arriba, flexionar rodillas y levantar cadera\",\n    \"imagen_url\": \"https://ejemplo.com/puente.jpg\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/ejercicios",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "ejercicios"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get ejercicio",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/ejercicio/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "ejercicio",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update ejercicio",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nombre\": \"Puente de gluteos avanzado\",\n    \"descripcion\": \"Version avanzada del puente\",\n    \"instrucciones\": \"Con una pierna extendida, levantar cadera\",\n    \"imagen_url\": \"https://ejemplo.com/puente-avanzado.jpg\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/ejercicio/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "ejercicio",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete ejercicio",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/ejercicio/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "ejercicio",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Especialidad",
+      "item": [
+        {
+          "name": "List especialidad",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/especialidades",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "especialidades"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create especialidad",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"profesional_id\": 1,\n    \"nombre\": \"Fisioterapia deportiva\",\n    \"descripcion\": \"Especialidad en rehabilitacion de lesiones deportivas\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/especialidades",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "especialidades"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get especialidad",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/especialidad/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "especialidad",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update especialidad",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nombre\": \"Fisioterapia neurologica\",\n    \"descripcion\": \"Rehabilitacion neurologica\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/especialidad/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "especialidad",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete especialidad",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/especialidad/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "especialidad",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Turno",
+      "item": [
+        {
+          "name": "List turno",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/turnos",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "turnos"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create turno",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"paciente_id\": 1,\n    \"fecha\": \"06-05-2026\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/turnos",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "turnos"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get turno",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/turno/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "turno",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update turno",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"fecha\": \"07-05-2026\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/turno/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "turno",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete turno",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/turno/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "turno",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Notificacion",
+      "item": [
+        {
+          "name": "List notificacion",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/notificaciones",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "notificaciones"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create notificacion",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"usuario_id\": 1,\n    \"tipo\": \"recordatorio\",\n    \"asunto\": \"Turno manana\",\n    \"mensaje\": \"Recordatorio de tu turno de fisioterapia\",\n    \"leida\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/notificaciones",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "notificaciones"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get notificacion",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/notificacion/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "notificacion",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update notificacion",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"tipo\": \"recordatorio\",\n    \"asunto\": \"Turno confirmado\",\n    \"mensaje\": \"Tu turno fue confirmado\",\n    \"leida\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/notificacion/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "notificacion",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete notificacion",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/notificacion/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "notificacion",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Nota",
+      "item": [
+        {
+          "name": "List nota",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/notas",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "notas"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create nota",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"plan_id\": 1,\n    \"fecha\": \"06-05-2026\",\n    \"contenido\": \"El paciente muestra buena evolucion en la movilidad\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/notas",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "notas"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get nota",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/nota/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "nota",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update nota",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"contenido\": \"El paciente mejoro significativamente la movilidad\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/nota/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "nota",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete nota",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/nota/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "nota",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Historias de usuario (v2)",
+      "item": [
+        {
+          "name": "Login (guarda access_token)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"profesional@example.test\",\n  \"contrasena\": \"solo-demo\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/auth/login",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Auth me",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/auth/me",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Public staff (sin auth)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": {
+              "raw": "{{url}}/public/staff",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "public",
+                "staff"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Pacientes (filtros)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/pacientes?estado_validacion=validado&estado_acceso=activo&q=paz",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "pacientes"
+              ],
+              "query": [
+                {
+                  "key": "estado_validacion",
+                  "value": "validado"
+                },
+                {
+                  "key": "estado_acceso",
+                  "value": "activo"
+                },
+                {
+                  "key": "q",
+                  "value": "paz"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Validar paciente (admin)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/paciente/1/validacion",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "paciente",
+                "1",
+                "validacion"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cambiar acceso paciente",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado_acceso\": \"suspendido\",\n  \"motivo_suspension\": \"sesiones_impagas\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/paciente/1/acceso",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "paciente",
+                "1",
+                "acceso"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear profesional completo (admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Nuevo Profesional\",\n  \"email\": \"nuevo@example.test\",\n  \"telefono\": \"2615550000\",\n  \"dni\": \"30111222\",\n  \"contrasena\": \"clave-segura\",\n  \"tipo\": \"kinesiologo\",\n  \"especialidades\": [\n    \"Postural\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/profesionales",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "profesionales"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Editar profesional (admin)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tipo\": \"entrenador\",\n  \"estado\": \"activo\",\n  \"especialidades\": [\n    \"Deportología\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/profesional/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "profesional",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear ficha (profesional)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"paciente_id\": 1,\n  \"diagnostico\": \"Dx\",\n  \"motivo_consulta\": \"Motivo\",\n  \"antecedentes\": \"Ninguno\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/fichas",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "fichas"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Fichas (filtros)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/fichas?profesional_id=1&paciente_id=1&estado=activa",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "fichas"
+              ],
+              "query": [
+                {
+                  "key": "profesional_id",
+                  "value": "1"
+                },
+                {
+                  "key": "paciente_id",
+                  "value": "1"
+                },
+                {
+                  "key": "estado",
+                  "value": "activa"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear plan con ejercicios (envía email)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ficha_id\": 1,\n  \"nombre\": \"Plan nuevo\",\n  \"descripcion\": \"Descripción\",\n  \"duracion_semanas\": 4,\n  \"fecha_inicio\": \"2026-11-22\",\n  \"ejercicios\": [\n    {\n      \"ejercicio_id\": 1,\n      \"series\": 3,\n      \"repeticiones\": 10\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/planes",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "planes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Planes (orden fecha desc)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/planes?paciente_id=1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "planes"
+              ],
+              "query": [
+                {
+                  "key": "paciente_id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Reenviar plan por email",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/plan/1/enviar-email",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "plan",
+                "1",
+                "enviar-email"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear nota de evolución",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"plan_id\": 1,\n  \"fecha\": \"2026-11-22\",\n  \"contenido\": \"Sesión de evolución\",\n  \"progreso\": \"mejora\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/notas",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "notas"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Notas por plan",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/notas?plan_id=1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "notas"
+              ],
+              "query": [
+                {
+                  "key": "plan_id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "IA especialidad demandada",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/ia/especialidad-demandada",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "ia",
+                "especialidad-demandada"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "IA pacientes estancados",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/ia/pacientes-estancados?dias=14",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "ia",
+                "pacientes-estancados"
+              ],
+              "query": [
+                {
+                  "key": "dias",
+                  "value": "14"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "IA informe profesionales",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/ia/informe-profesionales?mes=2026-11",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "ia",
+                "informe-profesionales"
+              ],
+              "query": [
+                {
+                  "key": "mes",
+                  "value": "2026-11"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6ZmFsc2UsImlhdCI6MTc3ODgxODUwNSwianRpIjoiZWYwYTcxMjUtZTk2Yy00Y2NjLTgzNzQtYTQzM2EyMDJlNGMxIiwidHlwZSI6ImFjY2VzcyIsInN1YiI6IjIiLCJuYmYiOjE3Nzg4MTg1MDUsImNzcmYiOiI4NjI3OGQ5Yy1jYzY3LTRlNjYtYTViNi02Mzg0ZTFlY2U2YWEiLCJleHAiOjE3Nzg5OTEzMDUsInJvbCI6ImFkbWluIiwiaWQiOjIsImVtYWlsIjoiam9hY29iYXNpbGVAZ21haWwuY29tIn0.Ee4ULlrCNW8gVZ2Tr_a23lxa3q4CVV7hMhpHuMr9ikU",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ]
+}

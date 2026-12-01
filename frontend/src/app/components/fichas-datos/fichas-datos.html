@@ -1,0 +1,72 @@
+<app-filter-bar [formGroup]="filtros" (filtrar)="filtrar()" (limpiar)="limpiar()">
+  @if (esAdmin) {
+    <div class="col-12 col-md-3">
+      <label class="form-label" for="fd-prof">Profesional</label>
+      <select id="fd-prof" class="form-select" formControlName="profesional_id">
+        <option value="">Todos</option>
+        @for (p of profesionales(); track p.id) { <option [value]="p.id">{{ p.usuario.nombre }}</option> }
+      </select>
+    </div>
+  }
+  <div class="col-12 col-md-3">
+    <label class="form-label" for="fd-pac">Paciente</label>
+    <select id="fd-pac" class="form-select" formControlName="paciente_id">
+      <option value="">Todos</option>
+      @for (p of pacientes(); track p.id) { <option [value]="p.id">{{ p.nombre }}</option> }
+    </select>
+  </div>
+  <div class="col-12 col-md-2">
+    <label class="form-label" for="fd-est">Estado</label>
+    <select id="fd-est" class="form-select" formControlName="estado">
+      <option value="">Todos</option>
+      <option value="activa">{{ 'activa' | estadoFicha }}</option>
+      <option value="cerrada">{{ 'cerrada' | estadoFicha }}</option>
+    </select>
+  </div>
+</app-filter-bar>
+
+@if (exito()) { <div class="alert alert-success" role="status">{{ exito() }}</div> }
+@if (error(); as err) {
+  <app-error-alert [mensaje]="err" [reintentable]="true" (reintentar)="cargar()" />
+}
+@if (pendienteEliminar(); as f) {
+  <app-confirm-banner
+    textoConfirmar="Eliminar ficha"
+    [deshabilitado]="guardando()"
+    (confirmar)="confirmarEliminar()"
+    (cancelar)="pendienteEliminar.set(null)"
+  >
+    ¿Eliminar la ficha de <strong>{{ f.paciente_nombre }}</strong> ({{ f.diagnostico }})? Se borrarán también sus planes y notas. Esta acción no se puede deshacer.
+  </app-confirm-banner>
+}
+
+@if (cargando()) {
+  <app-loading-state mensaje="Cargando fichas..." />
+} @else {
+  <app-table-card>
+    <tr table-head><th>PACIENTE</th><th>PROFESIONAL</th><th>DIAGNÓSTICO</th><th>ESTADO</th><th>ACCIONES</th></tr>
+    <ng-container table-body>
+      @for (f of fichas(); track f.id) {
+        <tr>
+          <td data-label="Paciente"><span class="fw-bold">{{ f.paciente_nombre }}</span></td>
+          <td data-label="Profesional">{{ f.profesional_nombre }}</td>
+          <td data-label="Diagnóstico">{{ f.diagnostico }}</td>
+          <td data-label="Estado">
+            <app-status-badge [variante]="f.estado === 'activa' ? 'activo' : 'inactivo'" [texto]="f.estado | estadoFicha" />
+          </td>
+          <td class="celda-acciones">
+            <div class="acciones">
+              <a class="btn btn-olive btn-sm" [routerLink]="['/ver-ficha', f.id]">Ver ficha</a>
+              @if (esAdmin) {
+                <button type="button" class="btn btn-bordo btn-sm" [disabled]="guardando()" (click)="pendienteEliminar.set(f)">Eliminar</button>
+              }
+            </div>
+          </td>
+        </tr>
+      } @empty {
+        <tr><td colspan="5" class="celda-vacia text-center">No se encontraron fichas.</td></tr>
+      }
+    </ng-container>
+  </app-table-card>
+  <app-paginador [page]="page()" [pages]="pages()" [total]="total()" etiqueta="Paginación de fichas" (cambiar)="cambiarPagina($event)" />
+}

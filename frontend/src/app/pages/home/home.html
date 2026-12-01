@@ -1,0 +1,74 @@
+<div class="container py-4">
+  <section class="vital-hero p-4 p-md-5 mb-4">
+    <div class="row align-items-center g-4">
+      <div class="col-12 col-lg-8">
+        <h1 class="vital-title display-5">Recuperá tu movimiento.<br />Potenciá tu bienestar.</h1>
+        <p class="lead">Kinesiología y entrenamiento funcional personalizado para acompañarte en tu recuperación.</p>
+        <div class="d-flex flex-column flex-sm-row gap-2">
+          <a class="btn btn-turquesa btn-lg" routerLink="/registro">Crear mi cuenta</a>
+          <a class="btn btn-ver btn-lg" routerLink="/login">Ingresar a mi espacio</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-4" aria-labelledby="propuesta">
+    <h2 id="propuesta" class="vital-title h4 text-center mb-3">TU RECUPERACIÓN, NUESTRO COMPROMISO</h2>
+    <div class="row g-3 text-center">
+      <div class="col-12 col-md-4">
+        <div class="card vital-card p-3 h-100">
+          <i class="bi bi-clipboard2-pulse fs-2" style="color: var(--vital-teal)"></i>
+          <p class="fw-bold mb-1 mt-2">Planes personalizados</p>
+          <p class="mb-0 text-secondary">Cada tratamiento se arma a medida, con ejercicios, series y repeticiones indicados por tu profesional.</p>
+        </div>
+      </div>
+      <div class="col-12 col-md-4">
+        <div class="card vital-card p-3 h-100">
+          <i class="bi bi-graph-up-arrow fs-2" style="color: var(--vital-teal)"></i>
+          <p class="fw-bold mb-1 mt-2">Seguimiento continuo</p>
+          <p class="mb-0 text-secondary">Notas de evolución en cada plan y consulta de tus indicaciones desde el celular, cuando las necesites.</p>
+        </div>
+      </div>
+      <div class="col-12 col-md-4">
+        <div class="card vital-card p-3 h-100">
+          <i class="bi bi-people fs-2" style="color: var(--vital-teal)"></i>
+          <p class="fw-bold mb-1 mt-2">Equipo especializado</p>
+          <p class="mb-0 text-secondary">Kinesiólogos y entrenadores de distintas especialidades trabajando en conjunto.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-4" aria-labelledby="staff">
+    <h2 id="staff" class="vital-title h4 text-center mb-3">NUESTROS PROFESIONALES</h2>
+    @if (cargando()) {
+      <app-loading-state mensaje="Cargando profesionales..." [centrado]="true" />
+    } @else if (error()) {
+      <app-error-alert mensaje="No pudimos cargar el equipo en este momento." [reintentable]="true" [centrado]="true" (reintentar)="cargar()" />
+    } @else if (!grupos().length) {
+      <p class="text-center text-secondary">Pronto vas a poder conocer a nuestro equipo.</p>
+    } @else {
+      <div class="row g-3">
+        @for (grupo of grupos(); track grupo.especialidad) {
+          <div class="col-12 col-md-6 col-xl-4">
+            <article class="card vital-card p-3 p-md-4 h-100">
+              <h3 class="h5 vital-eyebrow mb-3"><i class="bi {{ icono(grupo.especialidad) }} me-2"></i>{{ grupo.especialidad.toUpperCase() }}</h3>
+              <ul class="list-unstyled mb-0">
+                @for (p of grupo.profesionales; track p.id) {
+                  <li class="d-flex gap-3 py-2 border-top">
+                    <i class="bi {{ iconoTipo(p.tipo) }} fs-4" style="color: var(--vital-teal)"></i>
+                    <div>
+                      <p class="fw-bold mb-0">{{ p.nombre }}</p>
+                      <p class="small mb-1"><span class="chip">{{ tipo(p.tipo) }}</span></p>
+                      @if (p.descripcion) { <p class="small text-secondary mb-0">{{ p.descripcion }}</p> }
+                    </div>
+                  </li>
+                }
+              </ul>
+            </article>
+          </div>
+        }
+      </div>
+    }
+  </section>
+</div>

@@ -1,0 +1,15 @@
+<section class="card vital-card p-3 p-md-4 mt-3"><h2 class="h5">Mis turnos</h2>
+@if (cargando()) { <app-loading-state mensaje="Cargando turnos..." [spinner]="false" /> }
+@else if (error()) { <app-error-alert mensaje="No se pudieron cargar los turnos." [reintentable]="true" botonClase="btn-olive" (reintentar)="cargar()" /> }
+@else {
+  <ul class="list-unstyled mb-0">
+    @for (item of items(); track item.id) {
+      <li class="d-flex align-items-center gap-3 border-top py-3">
+        <i class="bi bi-calendar-event fs-4" style="color: var(--vital-teal)"></i>
+        <span class="fw-bold">{{ item.fecha }}</span>
+      </li>
+    } @empty { <li class="text-secondary">No tenés turnos asignados por el momento.</li> }
+  </ul>
+  @if (pages() > 1) { <app-paginador [page]="page()" [pages]="pages()" [total]="total()" (cambiar)="cargar($event)" /> }
+}
+</section>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VITAL · Resúmenes inteligentes</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="css/styles.css" rel="stylesheet" />
+</head>
+<body>
+  <header class="vital-top">
+    <div class="container d-flex align-items-center justify-content-between py-3">
+      <a class="d-flex align-items-center gap-3" href="panel-admin.html" aria-label="VITAL panel administración">
+        <span class="vital-logo"><i class="bi bi-activity"></i></span>
+        <span class="vital-brand fs-3">VITAL</span>
+      </a>
+      <a class="btn btn-coral-outline" href="index.html">Cerrar Sesión</a>
+    </div>
+  </header>
+
+  <nav class="navbar navbar-expand-lg vital-nav border-bottom" aria-label="Navegación administración">
+    <div class="container">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#vitalNav" aria-controls="vitalNav" aria-expanded="false" aria-label="Abrir navegación">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="vitalNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="panel-admin.html">Panel</a></li>
+          <li class="nav-item"><a class="nav-link" href="gestion-pacientes.html">Pacientes</a></li>
+          <li class="nav-item"><a class="nav-link" href="gestion-profesionales.html">Profesionales</a></li>
+          <li class="nav-item"><a class="nav-link" href="fichas-tratamiento.html">Fichas</a></li>
+          <li class="nav-item"><a class="nav-link active" href="resumenes.html">Resúmenes</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html">Sitio público</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4">
+    <h1 class="h4 fw-bold">RESÚMENES INTELIGENTES</h1>
+    <p class="fs-5">Consultá indicadores y análisis generados a partir de la información del centro.</p>
+
+    <form class="row g-2 align-items-end mb-4" action="resumenes.html" method="get">
+      <div class="col-12 col-md-6 col-lg-4">
+        <label class="form-label fw-bold" for="r-periodo">Período analizado:</label>
+        <select class="form-select" id="r-periodo" name="periodo">
+          <option selected>Agosto 2026</option>
+          <option>Julio 2026</option>
+          <option>Junio 2026</option>
+        </select>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <button class="btn btn-crear" type="submit">Generar Resumen</button>
+      </div>
+    </form>
+
+    <div class="row g-3 mb-4">
+      <div class="col-12 col-md-4">
+        <div class="card vital-card p-4 h-100 text-center">
+          <h2 class="vital-eyebrow h6">ESPECIALIDAD MÁS DEMANDADA</h2>
+          <p class="display-6 fw-bold mb-0" style="color: var(--vital-teal)">Traumatología</p>
+          <p class="text-secondary mb-0">38% de los turnos</p>
+        </div>
+      </div>
+      <div class="col-12 col-md-4">
+        <div class="card vital-card p-4 h-100 text-center">
+          <h2 class="vital-eyebrow h6">PACIENTES ESTANCADOS</h2>
+          <p class="display-6 fw-bold mb-0" style="color: var(--vital-teal)">4</p>
+          <p class="text-secondary mb-0">Requieren seguimiento</p>
+        </div>
+      </div>
+      <div class="col-12 col-md-4">
+        <div class="card vital-card p-4 h-100 text-center">
+          <h2 class="vital-eyebrow h6">ACTIVIDAD PROFESIONAL</h2>
+          <p class="display-6 fw-bold mb-0" style="color: var(--vital-teal)">Laura Fernández</p>
+          <p class="text-secondary mb-0">32 sesiones en el período</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="card vital-card p-4 p-md-5" aria-labelledby="t-resumen">
+      <h2 id="t-resumen" class="vital-eyebrow">Resumen del período · Resumen generado con IA</h2>
+      <p>Durante agosto, Traumatología concentró el 38% de los turnos del centro, con una ocupación sostenida de lunes a viernes.</p>
+      <p>Se detectaron 4 pacientes estancados que requieren seguimiento personalizado por parte de sus profesionales tratantes.</p>
+      <p class="mb-0">Laura Fernández lideró la actividad profesional con 32 sesiones registradas en el período.</p>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

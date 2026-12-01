@@ -1,0 +1,118 @@
+<app-filter-bar [formGroup]="filtros" (filtrar)="filtrar()" (limpiar)="limpiar()">
+  <div class="col-12 col-md-4">
+    <label class="form-label" for="pg-q">Buscar por nombre o DNI</label>
+    <input id="pg-q" class="form-control" type="search" formControlName="q" placeholder="Ej: Martina o 40123456" />
+  </div>
+  @if (modo() === 'admin') {
+    <div class="col-6 col-md-3">
+      <label class="form-label" for="pg-val">Validación</label>
+      <select id="pg-val" class="form-select" formControlName="estado_validacion">
+        <option value="">Todas</option>
+        <option value="espera_validacion">En espera</option>
+        <option value="validado">Validados</option>
+      </select>
+    </div>
+  }
+  <div class="col-6 col-md-3">
+    <label class="form-label" for="pg-acc">Acceso</label>
+    <select id="pg-acc" class="form-select" formControlName="estado_acceso">
+      <option value="">Todos</option>
+      <option value="activo">Activos</option>
+      <option value="suspendido">Suspendidos</option>
+    </select>
+  </div>
+  @if (modo() === 'profesional') {
+    <div class="col-12 col-md-2">
+      <div class="form-check mb-2">
+        <input id="pg-mios" class="form-check-input" type="checkbox" formControlName="mios" />
+        <label class="form-check-label" for="pg-mios">Solo mis pacientes</label>
+      </div>
+    </div>
+  }
+</app-filter-bar>
+
+@if (exito()) { <div class="alert alert-success" role="status">{{ exito() }}</div> }
+@if (error(); as err) {
+  <app-error-alert [mensaje]="err" [reintentable]="true" textoReintentar="Volver a cargar" [deshabilitado]="cargando()" (reintentar)="cargar()" />
+}
+
+@if (suspendiendo(); as s) {
+  <form [formGroup]="suspension" (ngSubmit)="confirmarSuspension()" class="panel-inline mb-3">
+    <h2 class="h6 fw-bold">Suspender acceso de {{ s.nombre }}</h2>
+    <div class="row g-2">
+      <div class="col-12 col-md-5">
+        <label class="form-label" for="sp-motivo">Motivo</label>
+        <select id="sp-motivo" class="form-select" formControlName="motivo">
+          <option value="sesiones_impagas">Sesiones impagas</option>
+          <option value="alta_pendiente">Alta médica pendiente</option>
+          <option value="otro">Otro</option>
+        </select>
+      </div>
+      @if (suspension.controls.motivo.value === 'otro') {
+        <div class="col-12 col-md-7">
+          <label class="form-label" for="sp-otro">Detalle del motivo</label>
+          <input id="sp-otro" class="form-control" formControlName="otro" maxlength="100" />
+        </div>
+      }
+    </div>
+    @if (errorSuspension(); as err) { <app-error-alert [mensaje]="err" clase="mt-2 mb-0" /> }
+    <app-form-actions
+      textoEnviar="Confirmar suspensión"
+      enviarClase="btn-bordo"
+      [cargando]="guardando()"
+      (cancelar)="suspendiendo.set(null)"
+    />
+  </form>
+}
+
+@if (creandoFicha(); as c) {
+  <div class="mb-3">
+    <app-ficha-form [pacienteId]="c.id" [pacienteNombre]="c.nombre" (guardada)="fichaCreada($event)" (cancelada)="creandoFicha.set(null)" />
+  </div>
+}
+
+@if (cargando()) {
+  <app-loading-state mensaje="Cargando pacientes..." />
+} @else {
+  <app-table-card>
+    <tr table-head><th>PACIENTE</th><th>DNI</th><th>EMAIL</th><th>VALIDACIÓN</th><th>ACCESO</th><th>ACCIONES</th></tr>
+    <ng-container table-body>
+      @for (p of pacientes(); track p.id) {
+        <tr>
+          <td data-label="Paciente"><span class="fw-bold">{{ p.nombre }}</span></td>
+          <td data-label="DNI">{{ p.usuario.dni || '—' }}</td>
+          <td data-label="Email"><span class="email-trunc" [title]="p.usuario.email">{{ p.usuario.email }}</span></td>
+          <td data-label="Validación">
+            <app-paciente-estado-badge tipo="validacion" [estadoValidacion]="p.estado_validacion" />
+          </td>
+          <td data-label="Acceso">
+            <app-paciente-estado-badge tipo="acceso" [estadoAcceso]="p.estado_acceso" [motivoSuspension]="p.motivo_suspension" />
+          </td>
+          <td class="celda-acciones">
+            <div class="acciones">
+              @if (modo() === 'admin') {
+                <a class="btn btn-ver btn-sm" [routerLink]="['/validacion-paciente', p.id]">Ver datos</a>
+                @if (p.estado_validacion === 'espera_validacion') {
+                  <button type="button" class="btn btn-crear btn-sm" [disabled]="guardando()" (click)="validar(p)">Validar</button>
+                }
+              } @else {
+                @if (p.estado_validacion === 'validado') {
+                  <button type="button" class="btn btn-turquesa btn-sm" (click)="abrirFicha(p)">Crear ficha</button>
+                }
+                <a class="btn btn-ver btn-sm" routerLink="/fichas-tratamiento" [queryParams]="{ paciente_id: p.id }">Ver fichas</a>
+              }
+              @if (p.estado_acceso === 'suspendido') {
+                <button type="button" class="btn btn-indigo btn-sm" [disabled]="guardando()" (click)="reactivar(p)">Reactivar</button>
+              } @else {
+                <button type="button" class="btn btn-bordo btn-sm" [disabled]="guardando()" (click)="abrirSuspension(p)">Suspender</button>
+              }
+            </div>
+          </td>
+        </tr>
+      } @empty {
+        <tr><td colspan="6" class="celda-vacia text-center">No se encontraron pacientes.</td></tr>
+      }
+    </ng-container>
+  </app-table-card>
+  <app-paginador [page]="page()" [pages]="pages()" [total]="total()" [deshabilitado]="guardando()" etiqueta="Paginación de pacientes" (cambiar)="cambiarPagina($event)" />
+}

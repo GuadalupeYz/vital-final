@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VITAL · Ver ficha de tratamiento</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="css/styles.css" rel="stylesheet" />
+</head>
+<body>
+  <header class="vital-top">
+    <div class="container d-flex align-items-center justify-content-between py-3">
+      <a class="d-flex align-items-center gap-3" href="panel-admin.html" aria-label="VITAL panel administración">
+        <span class="vital-logo"><i class="bi bi-activity"></i></span>
+        <span class="vital-brand fs-3">VITAL</span>
+      </a>
+      <div class="d-flex gap-2">
+        <a class="btn btn-ver" href="fichas-tratamiento.html">VOLVER</a>
+        <a class="btn btn-coral-outline" href="index.html">Cerrar Sesión</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container py-4">
+    <h1 class="text-center fw-bold">VER FICHA DE TRATAMIENTO</h1>
+    <div class="row justify-content-center mt-3">
+      <div class="col-12 col-lg-8">
+        <section class="card vital-card p-4 p-md-5" aria-labelledby="t-ficha">
+          <div class="row g-3">
+            <div class="col-12 col-md-6">
+              <h2 id="t-ficha" class="h5 mb-1">Martina González</h2>
+              <p class="text-secondary mb-0">DNI 45.123.456</p>
+            </div>
+            <div class="col-12 col-md-6 text-md-end">
+              <p class="mb-1"><strong>Lic. Laura Fernández</strong></p>
+              <p class="text-secondary mb-0">Traumatología</p>
+            </div>
+          </div>
+          <hr />
+          <dl class="mb-0">
+            <dt class="vital-label">Tratamiento</dt>
+            <dd><span class="field-read">Rehabilitación de rodilla derecha</span></dd>
+            <dt class="vital-label mt-3">Evolución</dt>
+            <dd><span class="field-read">Buena respuesta al plan de fortalecimiento, sin dolor en la última sesión.</span></dd>
+          </dl>
+          <p class="text-secondary mt-3 mb-0">Última actualización: 28/08/2026</p>
+          <div class="d-flex flex-column flex-sm-row justify-content-end gap-2 mt-3">
+            <a class="btn btn-olive" href="ver-ficha.html">Editar</a>
+            <a class="btn btn-bordo" href="fichas-tratamiento.html">Eliminar ficha</a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

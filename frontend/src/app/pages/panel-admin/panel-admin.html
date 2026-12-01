@@ -1,0 +1,19 @@
+<div class="container py-4">
+  <app-page-header
+    titulo="PANEL DE ADMINISTRACIÓN"
+    subtitulo="Gestioná profesionales, pacientes y fichas de tratamiento desde un solo lugar."
+    tituloClase="vital-title h4"
+  />
+    <div class="row g-3 mt-1">
+      @for (seccion of secciones; track seccion.link) {
+        <div class="col-12 col-sm-6 col-xl-4">
+          <app-nav-card
+            [titulo]="seccion.titulo"
+            [descripcion]="seccion.descripcion"
+            [link]="seccion.link"
+            [textoBoton]="seccion.textoBoton"
+          />
+        </div>
+      }
+    </div>
+  </div>

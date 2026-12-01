@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Tu plan: {{ plan.nombre }}</title>
+</head>
+<body style="font-family: Arial, Helvetica, sans-serif; color: #222; max-width: 640px; margin: 0 auto;">
+    <h1 style="color: #0b5c7a;">Tu plan de tratamiento</h1>
+    <p>Hola {{ paciente_nombre }},</p>
+    <p>
+        {{ profesional_nombre }}{% if especialidad %} ({{ especialidad }}){% endif %}
+        te asignó el plan <strong>{{ plan.nombre }}</strong>.
+    </p>
+    <p>{{ plan.descripcion }}</p>
+    <p>
+        <strong>Desde:</strong> {{ fecha_inicio }} &nbsp;
+        <strong>Hasta:</strong> {{ fecha_fin }} &nbsp;
+        ({{ plan.duracion_semanas }} semanas)
+    </p>
+
+    <h2 style="color: #0b5c7a;">Ejercicios</h2>
+    {% if ejercicios %}
+    <table style="width: 100%; border-collapse: collapse;">
+        {% for e in ejercicios %}
+        <tr>
+            <td style="padding: 8px; border-bottom: 1px solid #ddd; vertical-align: top; width: 120px;">
+                {% if e.imagen_url %}<img src="{{ e.imagen_url }}" alt="{{ e.nombre }}" width="110" style="border-radius: 6px;">{% endif %}
+            </td>
+            <td style="padding: 8px; border-bottom: 1px solid #ddd; vertical-align: top;">
+                <strong>{{ e.nombre }}</strong><br>
+                {{ e.series }} series x {{ e.repeticiones }} repeticiones<br>
+                <span style="color: #555;">{{ e.instrucciones }}</span>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p><em>El plan todavía no tiene ejercicios asignados.</em></p>
+    {% endif %}
+
+    <p style="margin-top: 24px;">Saludos,<br>El equipo de la clínica</p>
+</body>
+</html>

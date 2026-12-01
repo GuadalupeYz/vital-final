@@ -1,0 +1,49 @@
+<form [formGroup]="form" (ngSubmit)="guardar()" class="panel-inline" novalidate>
+  <h3 class="h6 fw-bold">
+    {{ ficha() ? 'Editar ficha de tratamiento' : 'Nueva ficha de tratamiento' }}
+    @if (pacienteNombre()) { <span class="text-secondary fw-normal">· {{ pacienteNombre() }}</span> }
+  </h3>
+  <div class="row g-2">
+    <div class="col-12">
+      <app-form-field
+        label="Diagnóstico"
+        forId="ff-diag"
+        error="El diagnóstico es obligatorio (hasta 200 caracteres)."
+        [mostrarError]="invalido('diagnostico')"
+      >
+        <input id="ff-diag" class="form-control" formControlName="diagnostico" maxlength="200" [class.is-invalid]="invalido('diagnostico')" />
+      </app-form-field>
+    </div>
+    <div class="col-12">
+      <app-form-field
+        label="Motivo de consulta"
+        forId="ff-motivo"
+        error="El motivo de consulta es obligatorio (hasta 200 caracteres)."
+        [mostrarError]="invalido('motivo_consulta')"
+      >
+        <input id="ff-motivo" class="form-control" formControlName="motivo_consulta" maxlength="200" [class.is-invalid]="invalido('motivo_consulta')" />
+      </app-form-field>
+    </div>
+    <div class="col-12">
+      <app-form-field label="Antecedentes" forId="ff-ant">
+        <textarea id="ff-ant" class="form-control" rows="2" formControlName="antecedentes" maxlength="200" [class.is-invalid]="invalido('antecedentes')"></textarea>
+      </app-form-field>
+    </div>
+    @if (ficha()) {
+      <div class="col-12 col-sm-6">
+        <app-form-field label="Estado" forId="ff-estado">
+          <select id="ff-estado" class="form-select" formControlName="estado">
+            <option value="activa">Activa</option>
+            <option value="cerrada">Cerrada</option>
+          </select>
+        </app-form-field>
+      </div>
+    }
+  </div>
+  @if (error(); as err) { <app-error-alert [mensaje]="err" clase="mt-2 mb-0" /> }
+  <app-form-actions
+    [textoEnviar]="ficha() ? 'Guardar cambios' : 'Crear ficha'"
+    [cargando]="guardando()"
+    (cancelar)="cancelada.emit()"
+  />
+</form>

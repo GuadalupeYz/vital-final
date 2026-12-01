@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VITAL · Gestión de pacientes</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="css/styles.css" rel="stylesheet" />
+</head>
+<body>
+  <header class="vital-top">
+    <div class="container d-flex align-items-center justify-content-between py-3">
+      <a class="d-flex align-items-center gap-3" href="panel-admin.html" aria-label="VITAL panel administración">
+        <span class="vital-logo"><i class="bi bi-activity"></i></span>
+        <span class="vital-brand fs-3">VITAL</span>
+      </a>
+      <div class="d-flex gap-2">
+        <a class="btn btn-ver" href="panel-admin.html">VOLVER</a>
+        <a class="btn btn-coral-outline" href="index.html">Cerrar Sesión</a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="navbar navbar-expand-lg vital-nav border-bottom" aria-label="Navegación administración">
+    <div class="container">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#vitalNav" aria-controls="vitalNav" aria-expanded="false" aria-label="Abrir navegación">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="vitalNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="panel-admin.html">Panel</a></li>
+          <li class="nav-item"><a class="nav-link active" href="gestion-pacientes.html">Pacientes</a></li>
+          <li class="nav-item"><a class="nav-link" href="gestion-profesionales.html">Profesionales</a></li>
+          <li class="nav-item"><a class="nav-link" href="fichas-tratamiento.html">Fichas</a></li>
+          <li class="nav-item"><a class="nav-link" href="resumenes.html">Resúmenes</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html">Sitio público</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4">
+    <h1 class="h4 fw-bold">GESTION DE PACIENTES</h1>
+    <p class="fs-5">Validá nuevas cuentas y administrá el acceso y los turnos de los pacientes.</p>
+
+    <div class="row g-2 align-items-center mb-3">
+      <div class="col-12 col-md-8">
+        <label class="visually-hidden" for="q-paciente">Buscar paciente</label>
+        <input class="form-control form-control-lg" id="q-paciente" type="search" placeholder="Buscar paciente por nombre o DNI..." />
+      </div>
+      <div class="col-12 col-md-4 text-md-end">
+        <a class="btn btn-crear" href="asignar-turno.html">+ Asignar turnos</a>
+      </div>
+    </div>
+
+    <div class="card vital-card p-3 p-md-4">
+      <div class="table-responsive">
+        <table class="table table-vital table-borderless align-middle mb-0">
+          <thead>
+            <tr>
+              <th scope="col">PACIENTE</th>
+              <th scope="col">DNI</th>
+              <th scope="col">EMAIL</th>
+              <th scope="col">PRÓXIMO TURNO</th>
+              <th scope="col">ESTADO</th>
+              <th scope="col">ACCIONES</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Martina González</td>
+              <td>45.123.456</td>
+              <td>martina@email.com</td>
+              <td>Sin turno</td>
+              <td><span class="badge badge-pendiente rounded-pill">Pendiente</span></td>
+              <td><a class="btn btn-olive btn-sm" href="validacion-paciente.html">Ver Datos</a></td>
+            </tr>
+            <tr>
+              <td>Juan Pérez</td>
+              <td>42.567.891</td>
+              <td>juan@email.com</td>
+              <td>15/09 · 10:30</td>
+              <td><span class="badge badge-habilitado rounded-pill">Habilitado</span></td>
+              <td><a class="btn btn-bordo btn-sm" href="gestion-pacientes.html">Suspender</a></td>
+            </tr>
+            <tr>
+              <td>Sofía López</td>
+              <td>39.456.123</td>
+              <td>sofia@email.com</td>
+              <td>18/09 · 09:00</td>
+              <td><span class="badge badge-suspendido rounded-pill">Suspendido</span></td>
+              <td><a class="btn btn-indigo btn-sm" href="gestion-pacientes.html">Restablecer</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

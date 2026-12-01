@@ -1,0 +1,18 @@
+Hola {{ paciente_nombre }},
+
+{{ profesional_nombre }}{% if especialidad %} ({{ especialidad }}){% endif %} te asignó el plan "{{ plan.nombre }}".
+
+{{ plan.descripcion }}
+
+Desde: {{ fecha_inicio }}  -  Hasta: {{ fecha_fin }}  ({{ plan.duracion_semanas }} semanas)
+
+Ejercicios:
+{% for e in ejercicios %}
+{{ loop.index }}. {{ e.nombre }} - {{ e.series }} series x {{ e.repeticiones }} repeticiones
+   {{ e.instrucciones }}
+{% else %}
+(El plan todavía no tiene ejercicios asignados.)
+{% endfor %}
+
+Saludos,
+El equipo de la clínica

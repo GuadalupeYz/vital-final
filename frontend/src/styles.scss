@@ -1,0 +1,190 @@
+/* You can add global styles to this file, and also import other style files */
+
+@import 'bootstrap/scss/bootstrap';
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+
+:root {
+  --vital-bg: #fef7ff;
+  --vital-bg-2: #f3edf7;
+  --vital-card: #ffffff;
+  --vital-field: #fafafa;
+  --vital-border: #cac4d0;
+  --vital-teal: #318997;
+  --vital-logo: #1d1b20;
+  --vital-turquesa: #318997;
+  --vital-mint: #8ec6c6;
+  --vital-secondary: #79747e;
+  --vital-success: #577675;
+  --vital-olive: #577675;
+  --vital-danger: #8b2432;
+  --vital-indigo: #6155f5;
+  --vital-coral: #e8958a;
+  --vital-ink: #1d1b20;
+  --vital-muted: #79747e;
+  --bs-body-bg: var(--vital-bg);
+  --bs-body-color: var(--vital-ink);
+  --bs-border-color: var(--vital-border);
+}
+
+* { box-sizing: border-box; }
+body {
+  min-width: 320px;
+  background: var(--vital-bg);
+  color: var(--vital-ink);
+  font-family: Poppins, "Segoe UI", system-ui, sans-serif;
+  line-height: 1.55;
+}
+
+.vital-top {
+  position: sticky; top: 0; z-index: 20;
+  background: rgba(254, 247, 255, 0.97);
+  border-bottom: 1px solid rgba(202, 196, 208, .7);
+}
+.vital-brand {
+  color: var(--vital-logo);
+  font-weight: 800;
+  font-size: 1.35rem;
+  letter-spacing: .2rem;
+  text-decoration: none;
+}
+.vital-logo {
+  width: 40px; height: 40px;
+  display: inline-flex; align-items: center; justify-content: center;
+  flex: 0 0 auto; border-radius: 50%; color: #fff; font-size: 1.25rem;
+  background: conic-gradient(from 200deg, #318997, #6155f5, #8ec6c6, #318997);
+  box-shadow: inset 0 0 0 5px rgba(255,255,255,.34), 0 4px 12px rgba(49,137,151,.2);
+}
+.vital-nav {
+  background: rgba(243, 237, 247, .94);
+  backdrop-filter: blur(10px);
+  padding-block: .5rem;
+}
+.vital-nav .nav-link { color: var(--vital-ink); }
+.vital-nav .nav-link:hover,
+.vital-nav .nav-link.active { color: var(--vital-teal); font-weight: 700; }
+.dropdown-menu { border-color: var(--vital-border); box-shadow: 0 12px 28px rgba(29,27,32,.12); }
+.vital-card {
+  background: var(--vital-card);
+  border: 1px solid rgba(202, 196, 208, .72);
+  border-radius: 1.15rem;
+  box-shadow: 0 4px 16px rgba(29, 27, 32, .08);
+}
+.vital-title { color: var(--vital-teal); font-weight: 700; letter-spacing: .01em; }
+.vital-eyebrow { color: var(--vital-teal); font-weight: 700; letter-spacing: .04em; }
+
+.btn-ver, .btn-turquesa, .btn-crear, .btn-olive, .btn-bordo, .btn-indigo, .btn-coral-outline {
+  border-radius: 999px; font-weight: 700;
+  transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+.btn-ver { --bs-btn-bg: var(--vital-secondary); --bs-btn-border-color: var(--vital-secondary); --bs-btn-color: #fff; --bs-btn-hover-bg: #625d66; --bs-btn-hover-color: #fff; }
+.btn-turquesa { --bs-btn-bg: var(--vital-turquesa); --bs-btn-border-color: var(--vital-turquesa); --bs-btn-color: #fff; --bs-btn-hover-bg: #27727e; --bs-btn-hover-color: #fff; }
+.btn-crear { --bs-btn-bg: var(--vital-success); --bs-btn-border-color: var(--vital-success); --bs-btn-color: #fff; --bs-btn-hover-bg: #426361; --bs-btn-hover-color: #fff; }
+.btn-olive { --bs-btn-bg: var(--vital-olive); --bs-btn-border-color: var(--vital-olive); --bs-btn-color: #fff; --bs-btn-hover-bg: #426361; --bs-btn-hover-color: #fff; }
+.btn-bordo { --bs-btn-bg: var(--vital-danger); --bs-btn-border-color: var(--vital-danger); --bs-btn-color: #fff; --bs-btn-hover-bg: #731e2a; --bs-btn-hover-color: #fff; }
+.btn-indigo { --bs-btn-bg: var(--vital-indigo); --bs-btn-border-color: var(--vital-indigo); --bs-btn-color: #fff; --bs-btn-hover-bg: #4f45d2; --bs-btn-hover-color: #fff; }
+.btn-ver:hover, .btn-turquesa:hover, .btn-crear:hover, .btn-olive:hover, .btn-bordo:hover, .btn-indigo:hover { transform: translateY(-1px); box-shadow: 0 5px 12px rgba(29,27,32,.16); }
+
+.form-control, .form-select { border-color: var(--vital-border); border-radius: .8rem; background: #fff; }
+.form-control:focus, .form-select:focus { border-color: var(--vital-teal); box-shadow: 0 0 0 .2rem rgba(49,137,151,.2); }
+.form-label, .vital-label { color: var(--vital-ink); font-weight: 700; }
+.field-read { background: var(--vital-field); border: 1px solid rgba(202,196,208,.7); border-radius: .75rem; padding: .35rem .9rem; display: inline-block; }
+.table-vital { --bs-table-bg: transparent; }
+.table-vital tbody tr { background: var(--vital-field); }
+.table-vital tbody tr + tr { border-top: .6rem solid var(--vital-bg); }
+.table-vital th { white-space: nowrap; color: var(--vital-teal); }
+.badge-confirmado, .badge-habilitado, .badge-activo { background: #e2f0ef; color: #426361; }
+.badge-pendiente { background: #fff3cf; color: #76601d; }
+.badge-suspendido { background: #f6dddd; color: #8b2432; }
+.badge-mejora { background: #e2f0ef; color: #2f5a58; }
+.badge-estable { background: #e8e6f7; color: #3b3694; }
+.badge-empeora { background: #f6dddd; color: #8b2432; }
+.badge-inactivo { background: #ece9ef; color: #4a454f; }
+.badge-plan-activo { background: var(--vital-mint); color: #14532d; }
+.badge-plan-finalizado { background: var(--vital-coral); color: #5f1d16; }
+.vital-hero {
+  position: relative; overflow: hidden;
+  background: linear-gradient(90deg, rgba(254,247,255,.98) 0%, rgba(254,247,255,.9) 52%, rgba(254,247,255,.35) 100%);
+  border: 1px solid rgba(202,196,208,.68); border-radius: 1.25rem;
+}
+.vital-footer { background: var(--vital-bg-2); border-top: 1px solid var(--vital-border); }
+/* ---- Utilidades de la historia de usuario ---- */
+main { min-height: 60vh; overflow-x: hidden; }
+img { max-width: 100%; }
+.pre-line { white-space: pre-line; }
+.texto-corto { overflow-wrap: anywhere; }
+/* Emails en listados: una sola línea con puntos suspensivos (el texto completo va en el title) */
+.email-trunc { display: inline-block; max-width: 100%; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
+.table-stack tbody td .email-trunc { flex: 0 1 auto; }
+@media (min-width: 992px) { .email-trunc { max-width: 24ch; } }
+.chip {
+  display: inline-block; padding: .2rem .7rem; margin: 0 .3rem .3rem 0;
+  border-radius: 999px; background: var(--vital-bg-2); border: 1px solid var(--vital-border);
+  font-size: .85rem; font-weight: 600; color: var(--vital-ink);
+}
+.plan-actual { border: 2px solid var(--vital-teal); box-shadow: 0 6px 20px rgba(49,137,151,.18); }
+.acciones { display: flex; flex-wrap: wrap; gap: .5rem; }
+.panel-inline { background: var(--vital-bg-2); border: 1px solid var(--vital-border); border-radius: 1rem; padding: 1rem; }
+.resumen-ia p:last-child { margin-bottom: 0; }
+.resumen-ia ul { padding-left: 1.2rem; margin-bottom: .5rem; }
+.ejercicio-img { width: 72px; height: 72px; object-fit: cover; border-radius: .75rem; flex: 0 0 auto; background: var(--vital-bg-2); }
+.ejercicio-img-vacia { display: inline-flex; align-items: center; justify-content: center; font-size: 1.75rem; color: var(--vital-teal); border: 1px dashed var(--vital-border); }
+.ejercicio-img-sm { width: 40px; height: 40px; font-size: 1.1rem; border-radius: .5rem; }
+.btn-outline-vital { --bs-btn-color: var(--vital-teal); --bs-btn-border-color: var(--vital-teal); --bs-btn-hover-bg: var(--vital-teal); --bs-btn-hover-border-color: var(--vital-teal); --bs-btn-hover-color: #fff; --bs-btn-active-bg: var(--vital-teal); --bs-btn-active-color: #fff; border-radius: 999px; font-weight: 700; }
+
+/* Tabla que se convierte en tarjetas en pantallas chicas (mobile-first) */
+.table-stack thead { display: none; }
+.table-stack, .table-stack tbody { display: block; width: 100%; }
+.table-stack tbody tr {
+  display: block; margin-bottom: .75rem; padding: .6rem 1rem;
+  background: var(--vital-field); border: 1px solid rgba(202,196,208,.7); border-radius: .9rem;
+}
+.table-stack.table-vital tbody tr + tr { border-top: 1px solid rgba(202,196,208,.7); }
+.table-stack tbody td {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: .35rem 0; border: 0; text-align: right; background: transparent; overflow-wrap: anywhere;
+}
+.table-stack tbody td::before {
+  content: attr(data-label); flex: 0 0 auto; text-align: left;
+  font-weight: 700; font-size: .78rem; letter-spacing: .03em; text-transform: uppercase; color: var(--vital-teal);
+}
+.table-stack tbody td.celda-acciones { flex-wrap: wrap; justify-content: flex-end; }
+.table-stack tbody td.celda-acciones::before { display: none; }
+.table-stack tbody td.celda-vacia { display: block; text-align: center; }
+.table-stack tbody td.celda-vacia::before { display: none; }
+
+/* Tablets y escritorio */
+@media (min-width: 576px) {
+  .vital-brand { font-size: 1.5rem; }
+}
+@media (min-width: 768px) {
+  .vital-logo { width: 52px; height: 52px; font-size: 1.6rem; }
+  .vital-brand { font-size: 1.75rem; letter-spacing: .35rem; }
+}
+@media (min-width: 992px) {
+  .table-stack thead { display: table-header-group; }
+  .table-stack { display: table; }
+  .table-stack tbody { display: table-row-group; }
+  .table-stack tbody tr { display: table-row; margin: 0; padding: 0; border: 0; border-radius: 0; background: var(--vital-field); }
+  .table-stack.table-vital tbody tr + tr { border-top: .6rem solid var(--vital-bg); }
+  .table-stack tbody td { display: table-cell; padding: .5rem; text-align: left; }
+  .table-stack tbody td::before { display: none; }
+  .table-stack tbody td.celda-acciones { display: table-cell; }
+  .table-stack tbody td.celda-vacia { display: table-cell; }
+}
+
+/* Pantallas táctiles: objetivos de al menos ~44px */
+@media (pointer: coarse) {
+  .btn:not(.btn-sm) { min-height: 44px; }
+  .btn-sm { min-height: 38px; padding-inline: .85rem; }
+  .nav-link { padding-block: .65rem; }
+  .form-control, .form-select { min-height: 44px; }
+  .form-check-input { width: 1.3em; height: 1.3em; }
+}
+
+/* Celulares: los botones de formularios ocupan todo el ancho */
+@media (max-width: 575.98px) {
+  .btn-block-sm { width: 100%; }
+  .container { padding-inline: 1rem; }
+  h1.display-5 { font-size: 2rem; }
+  .vital-hero { border-radius: 1rem; }
+}

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VITAL · Validación de paciente</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="css/styles.css" rel="stylesheet" />
+</head>
+<body>
+  <header class="vital-top">
+    <div class="container d-flex align-items-center justify-content-between py-3">
+      <a class="d-flex align-items-center gap-3" href="panel-admin.html" aria-label="VITAL panel administración">
+        <span class="vital-logo"><i class="bi bi-activity"></i></span>
+        <span class="vital-brand fs-3">VITAL</span>
+      </a>
+      <div class="d-flex gap-2">
+        <a class="btn btn-ver" href="gestion-pacientes.html">VOLVER</a>
+        <a class="btn btn-coral-outline" href="index.html">Cerrar Sesión</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container py-4">
+    <h1 class="text-center fw-bold">VER DATOS</h1>
+    <p class="text-center fs-5 mb-1">Validación de Paciente</p>
+    <p class="text-center text-secondary">Verificá los datos del paciente antes de habilitar su cuenta.</p>
+    <div class="row justify-content-center mt-3">
+      <div class="col-12 col-lg-7">
+        <section class="card vital-card p-4 p-md-5" aria-labelledby="t-paciente">
+          <h2 id="t-paciente" class="h4">Martina González</h2>
+          <dl class="row g-3 mt-1">
+            <div class="col-12 col-sm-6">
+              <dt class="vital-label">DNI</dt>
+              <dd><span class="field-read">45.123.456</span></dd>
+            </div>
+            <div class="col-12 col-sm-6">
+              <dt class="vital-label">EMAIL</dt>
+              <dd><span class="field-read">martina@email.com</span></dd>
+            </div>
+            <div class="col-12 col-sm-6">
+              <dt class="vital-label">TELÉFONO</dt>
+              <dd><span class="field-read">+54 261 555-1234</span></dd>
+            </div>
+            <div class="col-12 col-sm-6">
+              <dt class="vital-label">ESTADO</dt>
+              <dd><span class="badge badge-pendiente rounded-pill">Pendiente de validación</span></dd>
+            </div>
+          </dl>
+          <div class="d-flex flex-column flex-sm-row justify-content-end gap-2 mt-3">
+            <a class="btn btn-bordo" href="gestion-pacientes.html">Cancelar</a>
+            <a class="btn btn-crear" href="gestion-pacientes.html">Habilitar Cuenta</a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

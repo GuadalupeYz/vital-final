@@ -1,0 +1,31 @@
+<header class="vital-top">
+  <nav class="navbar navbar-expand-xl vital-nav" aria-label="Navegación principal">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 gap-md-3 me-2" [routerLink]="inicio()" (click)="cerrar()" aria-label="VITAL inicio">
+        <span class="vital-logo"><i class="bi bi-activity"></i></span>
+        <span class="vital-brand">VITAL</span>
+      </a>
+      <button class="navbar-toggler" type="button" aria-controls="vitalNav" aria-label="Abrir o cerrar el menú"
+              [attr.aria-expanded]="abierto()" (click)="alternar()">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="vitalNav" [class.show]="abierto()">
+        <ul class="navbar-nav me-auto mb-2 mb-xl-0 pt-2 pt-xl-0">
+          @for (item of menu(); track item.link) {
+            <li class="nav-item">
+              <a class="nav-link" [routerLink]="item.link" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: item.exacto ?? false }" (click)="cerrar()">{{ item.label }}</a>
+            </li>
+          }
+        </ul>
+        @if (rol()) {
+          <div class="d-flex flex-column flex-xl-row align-items-stretch align-items-xl-center gap-2 pb-2 pb-xl-0">
+            <span class="small text-secondary text-xl-end texto-corto">
+              <i class="bi bi-person-circle"></i> {{ auth.nombre() || 'Mi cuenta' }} · {{ etiquetaRol() }}
+            </span>
+            <button class="btn btn-ver btn-sm" type="button" (click)="logout()">Cerrar sesión</button>
+          </div>
+        }
+      </div>
+    </div>
+  </nav>
+</header>

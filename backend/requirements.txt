@@ -1,0 +1,8 @@
+flask
+python_dotenv
+flask_restful
+flask_sqlalchemy
+flask_jwt_extended
+flask_mail
+openai
+flask_cors

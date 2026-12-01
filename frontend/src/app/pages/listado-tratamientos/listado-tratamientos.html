@@ -1,0 +1,43 @@
+<div class="container py-4">
+  <app-page-header titulo="LISTADO DE TRATAMIENTOS" [subtitulo]="esAdmin ? 'Todos los planes del centro, por paciente y profesional.' : 'Los planes de tus pacientes.'" />
+
+  <app-filter-bar [formGroup]="filtros" [mostrarLimpiar]="false" accionesClase="col-4 col-md-auto d-flex" (filtrar)="filtrar()">
+    <div class="col-8 col-md-3">
+      <label class="form-label" for="lt-estado">Estado del plan</label>
+      <select id="lt-estado" class="form-select" formControlName="activo">
+        <option value="">Todos</option>
+        <option value="true">Activos</option>
+        <option value="false">Finalizados</option>
+      </select>
+    </div>
+  </app-filter-bar>
+
+  @if (error(); as err) {
+    <app-error-alert [mensaje]="err" [reintentable]="true" (reintentar)="cargar()" />
+  }
+  @if (cargando()) {
+    <app-loading-state mensaje="Cargando tratamientos..." />
+  } @else {
+    <app-table-card>
+      <tr table-head>
+        <th>PLAN</th><th>PACIENTE</th>@if (esAdmin) { <th>PROFESIONAL</th> }<th>ESPECIALIDAD</th><th>DURACIÓN</th><th>ESTADO</th><th>ACCIÓN</th>
+      </tr>
+      <ng-container table-body>
+        @for (p of planes(); track p.id) {
+          <tr>
+            <td data-label="Plan"><span class="fw-bold">{{ p.nombre }}</span></td>
+            <td data-label="Paciente">{{ p.paciente_nombre }}</td>
+            @if (esAdmin) { <td data-label="Profesional">{{ p.profesional_nombre }}</td> }
+            <td data-label="Especialidad">{{ p.especialidad || '—' }}</td>
+            <td data-label="Duración">{{ p.duracion_semanas }} semanas<span class="d-block small text-secondary">{{ p.fecha_inicio }} al {{ p.fecha_fin }}</span></td>
+            <td data-label="Estado"><app-status-badge [variante]="p.activo ? 'plan-activo' : 'plan-finalizado'" [texto]="p.activo ? 'ACTIVO' : 'FINALIZADO'" /></td>
+            <td class="celda-acciones"><a class="btn btn-olive btn-sm" [routerLink]="['/ver-ficha', p.ficha_id]">Ver ficha</a></td>
+          </tr>
+        } @empty {
+          <tr><td [attr.colspan]="esAdmin ? 7 : 6" class="celda-vacia text-center">No hay tratamientos para mostrar.</td></tr>
+        }
+      </ng-container>
+    </app-table-card>
+    <app-paginador [page]="page()" [pages]="pages()" [total]="total()" etiqueta="Paginación de tratamientos" (cambiar)="cambiarPagina($event)" />
+  }
+</div>

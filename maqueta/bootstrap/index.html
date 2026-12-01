@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VITAL · Centro de Kinesiología y Entrenamiento Funcional</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="css/styles.css" rel="stylesheet" />
+</head>
+<body>
+  <header class="vital-top">
+    <div class="container d-flex align-items-center justify-content-between py-3">
+      <a class="d-flex align-items-center gap-3" href="index.html" aria-label="VITAL inicio">
+        <span class="vital-logo"><i class="bi bi-activity"></i></span>
+        <span class="vital-brand fs-3">VITAL</span>
+      </a>
+      <div class="d-flex gap-2">
+        <a class="btn btn-ver" href="login.html">Log In</a>
+        <a class="btn btn-turquesa" href="registro.html">Crear cuenta</a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="navbar navbar-expand-lg vital-nav sticky-top border-bottom" aria-label="Navegación del prototipo">
+    <div class="container">
+      <span class="navbar-text fw-bold me-3">Prototipo Bootstrap · TP9</span>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#vitalNav" aria-controls="vitalNav" aria-expanded="false" aria-label="Abrir navegación">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="vitalNav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Inicio</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Público</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="login.html">Login</a></li>
+              <li><a class="dropdown-item" href="registro.html">Crear cuenta</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Paciente</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="home-paciente.html">Home paciente</a></li>
+              <li><a class="dropdown-item" href="mis-turnos.html">Mis turnos</a></li>
+              <li><a class="dropdown-item" href="mis-planes.html">Mis planes</a></li>
+              <li><a class="dropdown-item" href="mi-perfil.html">Mi perfil</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Administración</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="panel-admin.html">Panel admin</a></li>
+              <li><a class="dropdown-item" href="gestion-pacientes.html">Gestión pacientes</a></li>
+              <li><a class="dropdown-item" href="gestion-profesionales.html">Gestión profesionales</a></li>
+              <li><a class="dropdown-item" href="nuevo-profesional.html">Nuevo profesional</a></li>
+              <li><a class="dropdown-item" href="asignar-turno.html">Asignar turno</a></li>
+              <li><a class="dropdown-item" href="validacion-paciente.html">Validación paciente</a></li>
+              <li><a class="dropdown-item" href="fichas-tratamiento.html">Fichas de tratamiento</a></li>
+              <li><a class="dropdown-item" href="ver-ficha.html">Ver ficha</a></li>
+              <li><a class="dropdown-item" href="resumenes.html">Resúmenes inteligentes</a></li>
+              <li><a class="dropdown-item" href="listado-tratamientos.html">Listado tratamientos</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="colores.html">Colores</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4">
+    <!-- Hero -->
+    <section class="vital-hero p-4 p-md-5 mb-4">
+      <div class="row align-items-center g-4">
+        <div class="col-12 col-lg-7">
+          <h1 class="vital-title display-5">Recuperá tu movimiento.<br />Potenciá tu bienestar.</h1>
+          <p class="lead">Kinesiología y entrenamiento funcional personalizado para acompañarte en tu recuperación.</p>
+          <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-turquesa btn-lg" href="registro.html">Reservar primera consulta</a>
+            <a class="btn btn-ver btn-lg" href="login.html">Ingresar a mi espacio</a>
+          </div>
+        </div>
+        <div class="col-12 col-lg-5">
+          <img class="vital-hero-photo" src="assets/figma/rehab-session.png" alt="Profesional acompañando un ejercicio de rehabilitación" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Especialidades -->
+    <section class="mb-4" aria-labelledby="t-especialidades">
+      <h2 id="t-especialidades" class="vital-title h4 text-center mb-3">NUESTROS PROFESIONALES</h2>
+      <div class="row g-3 text-center">
+        <div class="col-6 col-lg-3"><div class="card vital-card p-3 h-100"><i class="bi bi-bone fs-2" style="color: var(--vital-teal)" aria-hidden="true"></i><p class="fw-bold mb-0 mt-2">TRAUMATOLOGIA</p></div></div>
+        <div class="col-6 col-lg-3"><div class="card vital-card p-3 h-100"><i class="bi bi-bicycle fs-2" style="color: var(--vital-teal)" aria-hidden="true"></i><p class="fw-bold mb-0 mt-2">DEPORTOLOGIA</p></div></div>
+        <div class="col-6 col-lg-3"><div class="card vital-card p-3 h-100"><i class="bi bi-person-standing fs-2" style="color: var(--vital-teal)" aria-hidden="true"></i><p class="fw-bold mb-0 mt-2">POSTURAL</p></div></div>
+        <div class="col-6 col-lg-3"><div class="card vital-card p-3 h-100"><i class="bi bi-lightning-charge fs-2" style="color: var(--vital-teal)" aria-hidden="true"></i><p class="fw-bold mb-0 mt-2">ENTRENAMIENTO</p></div></div>
+      </div>
+    </section>
+
+    <section aria-label="Trabajo personalizado">
+      <img class="vital-wide-photo" src="assets/figma/clinical-hands.png" alt="Equipo profesional acompañando una evaluación de kinesiología" />
+    </section>
+
+    <!-- Nosotros -->
+    <section class="card vital-card p-4 p-md-5 mb-4 text-center" aria-labelledby="t-nosotros">
+      <p class="vital-about-copy mb-4">En VITAL somos un centro de kinesiología y entrenamiento funcional enfocado en acompañar a cada paciente durante todo su proceso de recuperación. Nuestro equipo de profesionales trabaja de manera personalizada, combinando rehabilitación, prevención y movimiento para ayudarte a recuperar tu bienestar y volver a tus actividades con confianza.</p>
+      <h2 id="t-nosotros" class="vital-title h4">SOBRE NOSOTROS</h2>
+      <p class="fs-5 fw-bold">Tu recuperación, nuestro compromiso</p>
+      <div class="row g-3 mb-0 text-center">
+        <div class="col-12 col-md-4"><p class="h4 fw-bold mb-0" style="color: var(--vital-teal)">+10 años de experiencia</p></div>
+        <div class="col-12 col-md-4"><p class="h4 fw-bold mb-0" style="color: var(--vital-teal)">+500 pacientes acompañados</p></div>
+        <div class="col-12 col-md-4"><p class="h4 fw-bold mb-0" style="color: var(--vital-teal)">Profesionales especializados</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="vital-footer">
+    <div class="container py-4">
+      <div class="row g-3">
+        <div class="col-12 col-md-6">
+          <h3 class="h6 fw-bold">CONTACTO</h3>
+          <p class="mb-0">+54 261 555-0184<br />contacto@vitalkinesiologia.com</p>
+        </div>
+        <div class="col-12 col-md-6">
+          <h3 class="h6 fw-bold">HORARIOS DE ATENCIÓN</h3>
+          <p class="mb-0">Lunes a viernes de 8:00 a 20:00 hs<br />Sábados de 9:00 a 13:00 hs</p>
+        </div>
+      </div>
+      <p class="text-center mb-0 mt-4">Av. San Martín 1250, Mendoza</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

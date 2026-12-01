@@ -1,0 +1,10 @@
+<div class="card vital-card p-4 h-100 text-center d-flex flex-column">
+  <h2 class="vital-eyebrow h5">{{ titulo() }}</h2>
+  @if (icono()) {
+    <p class="display-6 mb-1"><i [class]="'bi ' + icono()"></i></p>
+    <p>{{ descripcion() }}</p>
+  } @else {
+    <p class="my-4">{{ descripcion() }}</p>
+  }
+  <a class="btn btn-ver mt-auto" [routerLink]="link()">{{ textoBoton() }}</a>
+</div>

@@ -1,0 +1,75 @@
+<div class="container py-4">
+  <app-page-header titulo="GESTIÓN DE PROFESIONALES" subtitulo="Administrá los profesionales del centro." />
+  <div class="d-flex justify-content-end mb-3">
+    <a class="btn btn-crear btn-block-sm" routerLink="/nuevo-profesional"><i class="bi bi-plus-lg"></i> Nuevo profesional</a>
+  </div>
+
+  <app-filter-bar [formGroup]="filtros" accionesClase="col-12 col-md-2 d-flex gap-2" (filtrar)="filtrar()" (limpiar)="limpiar()">
+    <div class="col-12 col-md-3">
+      <label class="form-label" for="gp-q">Nombre o email</label>
+      <input id="gp-q" class="form-control" type="search" formControlName="q" />
+    </div>
+    <div class="col-6 col-md-2">
+      <label class="form-label" for="gp-tipo">Tipo</label>
+      <select id="gp-tipo" class="form-select" formControlName="tipo">
+        <option value="">Todos</option>
+        <option value="kinesiologo">{{ 'kinesiologo' | tipoProfesional }}</option>
+        <option value="entrenador">{{ 'entrenador' | tipoProfesional }}</option>
+      </select>
+    </div>
+    <div class="col-6 col-md-2">
+      <label class="form-label" for="gp-estado">Estado</label>
+      <select id="gp-estado" class="form-select" formControlName="estado">
+        <option value="">Todos</option>
+        <option value="activo">Activos</option>
+        <option value="suspendido">Suspendidos</option>
+      </select>
+    </div>
+    <div class="col-12 col-md-3">
+      <label class="form-label" for="gp-esp">Especialidad</label>
+      <input id="gp-esp" class="form-control" formControlName="especialidad" placeholder="Ej: Postural" />
+    </div>
+  </app-filter-bar>
+
+  @if (error(); as err) {
+    <app-error-alert [mensaje]="err" [reintentable]="true" textoReintentar="Volver a cargar" [deshabilitado]="cargando() || guardando()" (reintentar)="cargar()" />
+  }
+
+  @if (cargando()) {
+    <app-loading-state mensaje="Cargando profesionales..." />
+  } @else {
+    <app-table-card>
+      <tr table-head><th>PROFESIONAL</th><th>TIPO</th><th>ESPECIALIDADES</th><th>EMAIL</th><th>ESTADO</th><th>ACCIONES</th></tr>
+      <ng-container table-body>
+        @for (p of profesionales(); track p.id) {
+          <tr>
+            <td data-label="Profesional"><span class="fw-bold">{{ p.usuario.nombre }}</span></td>
+            <td data-label="Tipo">{{ p.tipo | tipoProfesional }}</td>
+            <td data-label="Especialidades">
+              <span>
+                @for (e of p.especialidades; track e.id) { <span class="chip">{{ e.nombre }}</span> } @empty { <span class="text-secondary">Sin especialidad</span> }
+              </span>
+            </td>
+            <td data-label="Email"><span class="email-trunc" [title]="p.usuario.email">{{ p.usuario.email }}</span></td>
+            <td data-label="Estado">
+              @if (p.estado === 'activo') { <app-status-badge variante="activo" /> } @else { <app-status-badge variante="suspendido" /> }
+            </td>
+            <td class="celda-acciones">
+              <div class="acciones">
+                <a class="btn btn-ver btn-sm" [routerLink]="['/editar-profesional', p.id]">Editar</a>
+                @if (p.estado === 'activo') {
+                  <button type="button" class="btn btn-bordo btn-sm" [disabled]="guardando()" (click)="cambiarEstado(p, 'suspendido')">Suspender</button>
+                } @else {
+                  <button type="button" class="btn btn-indigo btn-sm" [disabled]="guardando()" (click)="cambiarEstado(p, 'activo')">Reactivar</button>
+                }
+              </div>
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="6" class="celda-vacia text-center">No se encontraron profesionales.</td></tr>
+        }
+      </ng-container>
+    </app-table-card>
+    <app-paginador [page]="page()" [pages]="pages()" [total]="total()" [deshabilitado]="guardando()" etiqueta="Paginación de profesionales" (cambiar)="cambiarPagina($event)" />
+  }
+</div>

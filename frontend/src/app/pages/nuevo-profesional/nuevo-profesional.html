@@ -1,0 +1,90 @@
+<div class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-12 col-lg-8">
+      <app-page-header
+        [titulo]="editando ? 'Editar profesional' : 'Nuevo profesional'"
+        [subtitulo]="editando ? 'Modificá los datos del profesional.' : 'Completá los datos para registrar un nuevo profesional.'"
+        [centrado]="true"
+        tituloClase="fw-bold h2"
+      />
+
+      @if (errorCarga(); as err) {
+        <app-error-alert [mensaje]="err" />
+        <a class="btn btn-ver" routerLink="/gestion-profesionales">Volver al listado</a>
+      } @else if (cargando()) {
+        <app-loading-state mensaje="Cargando profesional..." [centrado]="true" />
+      } @else {
+        <form [formGroup]="form" (ngSubmit)="guardar()" class="card vital-card p-3 p-md-5" novalidate>
+          <div class="row g-3">
+            <div class="col-12 col-md-6">
+              <app-form-field label="Nombre completo" forId="n-nombre" error="El nombre es obligatorio." [mostrarError]="invalido('nombre')">
+                <input class="form-control" id="n-nombre" formControlName="nombre" autocomplete="off" [class.is-invalid]="invalido('nombre')" />
+              </app-form-field>
+            </div>
+            <div class="col-12 col-md-6">
+              <app-form-field label="Email" forId="n-email" error="Ingresá un email válido." [mostrarError]="invalido('email')">
+                <input class="form-control" id="n-email" type="email" formControlName="email" autocomplete="off" [class.is-invalid]="invalido('email')" />
+              </app-form-field>
+            </div>
+            <div class="col-12 col-md-6">
+              <app-form-field label="Teléfono" forId="n-tel" error="Ingresá entre 8 y 15 dígitos (puede empezar con +)." [mostrarError]="invalido('telefono')">
+                <input class="form-control" id="n-tel" type="tel" inputmode="tel" formControlName="telefono" [class.is-invalid]="invalido('telefono')" />
+              </app-form-field>
+            </div>
+            <div class="col-12 col-md-6">
+              <app-form-field label="DNI" forId="n-dni" error="Ingresá 7 u 8 dígitos, sin puntos." [mostrarError]="invalido('dni')">
+                <input class="form-control" id="n-dni" inputmode="numeric" formControlName="dni" [class.is-invalid]="invalido('dni')" />
+              </app-form-field>
+            </div>
+            <div class="col-12 col-md-6">
+              <app-form-field
+                [label]="'Contraseña' + (editando ? ' (dejar vacía para no cambiarla)' : '')"
+                forId="n-pass"
+                [error]="editando ? 'Mínimo 4 caracteres.' : 'La contraseña es obligatoria (mínimo 4 caracteres).'"
+                [mostrarError]="invalido('contrasena')"
+              >
+                <input class="form-control" id="n-pass" type="password" formControlName="contrasena" autocomplete="new-password" [class.is-invalid]="invalido('contrasena')" />
+              </app-form-field>
+            </div>
+            <div class="col-12 col-md-6">
+              <app-form-field label="Tipo de profesional" forId="n-tipo">
+                <select class="form-select" id="n-tipo" formControlName="tipo">
+                  <option value="kinesiologo">Kinesiólogo/a</option>
+                  <option value="entrenador">Entrenador/a</option>
+                </select>
+              </app-form-field>
+            </div>
+            <div class="col-12">
+              <app-form-field label="Descripción" forId="n-desc">
+                <textarea class="form-control" id="n-desc" rows="2" formControlName="descripcion" maxlength="200" placeholder="Breve presentación que se muestra en el inicio"></textarea>
+              </app-form-field>
+            </div>
+            <div class="col-12">
+              <span class="form-label d-block">Especialidades</span>
+              <div class="d-flex flex-wrap gap-2 mb-2">
+                @for (o of opciones(); track o; let i = $index) {
+                  <label class="btn btn-sm" [class.btn-turquesa]="marcada(o)" [class.btn-outline-vital]="!marcada(o)" [for]="'esp-' + i">
+                    <input class="visually-hidden" type="checkbox" [id]="'esp-' + i" [checked]="marcada(o)" (change)="alternar(o)" />
+                    {{ o }}
+                  </label>
+                }
+              </div>
+              <div class="input-group">
+                <input class="form-control" type="text" placeholder="Otra especialidad" aria-label="Otra especialidad" [value]="nueva()" (input)="nueva.set($any($event.target).value)" (keydown.enter)="$event.preventDefault(); agregarNueva()" />
+                <button class="btn btn-ver" type="button" (click)="agregarNueva()">Agregar</button>
+              </div>
+            </div>
+          </div>
+          @if (error(); as err) { <app-error-alert [mensaje]="err" clase="mt-3 mb-0" /> }
+          <app-form-actions
+            [textoEnviar]="editando ? 'Guardar cambios' : 'Crear profesional'"
+            cancelarClase="btn-bordo"
+            cancelarLink="/gestion-profesionales"
+            [cargando]="guardando()"
+            clase="mt-4"
+          />
+        </form>
+      }
+    </div>
+  </div>
+</div>

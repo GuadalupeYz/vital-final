@@ -1,0 +1,7 @@
+<h1 [class]="clasesTitulo()">{{ titulo() }}</h1>
+@if (subtitulo()) {
+  <p [class]="clasesSubtitulo()">{{ subtitulo() }}</p>
+}
+@if (descripcion()) {
+  <p class="text-secondary" [class.text-center]="centrado()">{{ descripcion() }}</p>
+}

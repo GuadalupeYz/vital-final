@@ -1,0 +1,62 @@
+@let p = plan();
+<article class="card vital-card p-3 p-md-4 mb-3" [class.plan-actual]="destacado()">
+  <div class="d-flex flex-wrap align-items-start justify-content-between gap-2">
+    <div>
+      @if (destacado()) { <span class="badge rounded-pill text-bg-info mb-1">Plan actual</span> }
+      <h3 class="h5 vital-title mb-0">{{ p.nombre }}</h3>
+    </div>
+    <app-status-badge [variante]="p.activo ? 'plan-activo' : 'plan-finalizado'" [texto]="p.activo ? 'ACTIVO' : 'FINALIZADO'" />
+  </div>
+
+  <dl class="row small mt-2 mb-2 g-1">
+    @if (mostrarPaciente()) {
+      <dt class="col-5 col-sm-3">Paciente</dt><dd class="col-7 col-sm-9 mb-0">{{ p.paciente_nombre }}</dd>
+    }
+    <dt class="col-5 col-sm-3">Profesional</dt><dd class="col-7 col-sm-9 mb-0">{{ p.profesional_nombre }}@if (p.especialidad) { · {{ p.especialidad }} }</dd>
+    <dt class="col-5 col-sm-3">Período</dt><dd class="col-7 col-sm-9 mb-0">{{ p.fecha_inicio }} al {{ p.fecha_fin }}</dd>
+    <dt class="col-5 col-sm-3">Duración</dt><dd class="col-7 col-sm-9 mb-0">{{ p.duracion_semanas }} semanas</dd>
+  </dl>
+  @if (p.descripcion) { <p class="pre-line texto-corto">{{ p.descripcion }}</p> }
+
+  <h4 class="h6 vital-eyebrow"><i class="bi bi-activity me-1"></i>EJERCICIOS</h4>
+  @for (e of p.ejercicios; track e.id) {
+    <div class="d-flex gap-3 border-top py-2">
+      <app-ejercicio-imagen [url]="e.imagen_url" [alt]="e.nombre" />
+      <div class="flex-grow-1">
+        <p class="fw-bold mb-0">{{ e.nombre }}</p>
+        <p class="mb-1"><span class="chip">{{ e.series }} series</span><span class="chip">{{ e.repeticiones }} repeticiones</span></p>
+        @if (e.instrucciones) { <p class="small text-secondary mb-0 pre-line texto-corto">{{ e.instrucciones }}</p> }
+      </div>
+    </div>
+  } @empty {
+    <p class="text-secondary">Este plan todavía no tiene ejercicios asignados.</p>
+  }
+
+  @if (mensaje(); as m) { <div class="alert alert-{{ m.tipo }} mt-2 mb-0" role="status">{{ m.texto }}</div> }
+
+  @if (editable()) {
+    @if (confirmandoEliminar()) {
+      <app-confirm-banner
+        [mensaje]="'¿Eliminar el plan «' + p.nombre + '» con sus ejercicios y notas? Esta acción no se puede deshacer.'"
+        textoConfirmar="Eliminar plan"
+        [deshabilitado]="ocupado()"
+        clase="mt-3 mb-0"
+        (confirmar)="eliminar()"
+        (cancelar)="confirmandoEliminar.set(false)"
+      />
+    } @else {
+      <div class="acciones mt-3">
+        <button type="button" class="btn btn-turquesa btn-sm" [disabled]="ocupado()" (click)="enviarEmail()"><i class="bi bi-envelope"></i> Enviar plan por email</button>
+        <button type="button" class="btn btn-olive btn-sm" [disabled]="ocupado()" (click)="editando.set(!editando())"><i class="bi bi-pencil"></i> {{ editando() ? 'Cerrar edición' : 'Editar plan' }}</button>
+        <button type="button" class="btn btn-bordo btn-sm" [disabled]="ocupado()" (click)="confirmandoEliminar.set(true)"><i class="bi bi-trash"></i> Eliminar</button>
+      </div>
+    }
+    @if (editando()) {
+      <div class="mt-3">
+        <app-plan-form [fichaId]="p.ficha_id" [plan]="p" (guardado)="tras($event)" (cancelado)="editando.set(false)" />
+      </div>
+    }
+  }
+
+  <app-notas-plan [planId]="p.id" [editable]="editable()" />
+</article>

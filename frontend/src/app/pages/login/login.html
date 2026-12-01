@@ -1,0 +1,40 @@
+<app-auth-layout
+  titulo="Ingresá a tu cuenta"
+  subtitulo="Accedé con tu email y contraseña."
+  pieTexto="¿Todavía no tenés cuenta?"
+  pieBoton="Crear cuenta"
+  pieLink="/registro"
+>
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="mb-3">
+      <app-form-field
+        label="Email"
+        forId="f-email"
+        labelClase="fw-bold"
+        [error]="form.controls.email.hasError('required') ? 'El email es obligatorio.' : 'Ingresá un email válido.'"
+        [mostrarError]="invalid('email')"
+      >
+        <input class="form-control form-control-lg" id="f-email" type="email" placeholder="tu@email.com" autocomplete="username" formControlName="email" [class.is-invalid]="invalid('email')" />
+      </app-form-field>
+    </div>
+    <div class="mb-4">
+      <app-form-field
+        label="Contraseña"
+        forId="f-pass"
+        labelClase="fw-bold"
+        [error]="form.controls.contrasena.hasError('required') ? 'La contraseña es obligatoria.' : 'La contraseña debe tener al menos 4 caracteres.'"
+        [mostrarError]="invalid('contrasena')"
+      >
+        <input class="form-control form-control-lg" id="f-pass" type="password" placeholder="Tu contraseña" autocomplete="current-password" formControlName="contrasena" [class.is-invalid]="invalid('contrasena')" />
+      </app-form-field>
+    </div>
+    @if (aviso()) {
+      <div class="alert alert-info" role="status">{{ aviso() }}</div>
+    }
+    @if (error(); as err) {
+      <app-error-alert [mensaje]="err" />
+    }
+    <button class="btn btn-ver btn-lg w-100" type="submit" [disabled]="loading()">{{ loading() ? 'Ingresando...' : 'Ingresar' }}</button>
+  </form>
+  <ng-container marca-texto>Centro de kinesiología y entrenamiento funcional.</ng-container>
+</app-auth-layout>

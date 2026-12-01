@@ -1,0 +1,18 @@
+<section class="card vital-card p-3 p-md-4 mt-3"><h2 class="h5">Datos personales</h2>
+@if (cargando()) { <app-loading-state [spinner]="false" /> }
+@else if (error()) { <app-error-alert mensaje="No se pudieron cargar los datos." [reintentable]="true" botonClase="btn-olive" (reintentar)="cargar()" /> }
+@else {
+@for (item of items(); track item.id) { <article class="py-2"><dl class="row mb-0 g-2">
+<dt class="col-5 col-sm-4">Nombre</dt><dd class="col-7 col-sm-8 texto-corto mb-0">{{ item.nombre }}</dd>
+<dt class="col-5 col-sm-4">Email</dt><dd class="col-7 col-sm-8 texto-corto mb-0">{{ item.email }}</dd>
+<dt class="col-5 col-sm-4">DNI</dt><dd class="col-7 col-sm-8 mb-0">{{ item.dni }}</dd>
+<dt class="col-5 col-sm-4">Teléfono</dt><dd class="col-7 col-sm-8 mb-0">{{ item.telefono }}</dd>
+@if (auth.paciente(); as p) {
+  <dt class="col-5 col-sm-4">Estado de la cuenta</dt>
+  <dd class="col-7 col-sm-8 mb-0">
+    <app-paciente-estado-badge tipo="cuenta" [estadoValidacion]="p.estado_validacion" [estadoAcceso]="p.estado_acceso" />
+  </dd>
+}
+</dl></article> } @empty { <p>No hay registros disponibles.</p> }
+}
+</section>

@@ -1,0 +1,99 @@
+<form [formGroup]="form" (ngSubmit)="guardar()" class="panel-inline mb-3" novalidate>
+  <h3 class="h6 fw-bold">{{ plan() ? 'Editar plan' : 'Nuevo plan de tratamiento' }}</h3>
+  <div class="row g-2">
+    <div class="col-12">
+      <app-form-field
+        label="Nombre del plan"
+        forId="pf-nombre"
+        error="El nombre es obligatorio."
+        [mostrarError]="invalido('nombre')"
+      >
+        <input id="pf-nombre" class="form-control" formControlName="nombre" maxlength="100" [class.is-invalid]="invalido('nombre')" />
+      </app-form-field>
+    </div>
+    <div class="col-12">
+      <app-form-field label="Descripción" forId="pf-desc">
+        <textarea id="pf-desc" class="form-control" rows="2" formControlName="descripcion" maxlength="200"></textarea>
+      </app-form-field>
+    </div>
+    <div class="col-6 col-md-3">
+      <app-form-field
+        label="Duración (semanas)"
+        forId="pf-sem"
+        error="Entre 1 y 104."
+        [mostrarError]="invalido('duracion_semanas')"
+      >
+        <input id="pf-sem" class="form-control" type="number" min="1" max="104" inputmode="numeric" formControlName="duracion_semanas" [class.is-invalid]="invalido('duracion_semanas')" />
+      </app-form-field>
+    </div>
+    <div class="col-6 col-md-3">
+      <app-form-field label="Fecha de inicio" forId="pf-ini">
+        <input id="pf-ini" class="form-control" type="date" formControlName="fecha_inicio" [class.is-invalid]="invalido('fecha_inicio')" />
+      </app-form-field>
+    </div>
+    <div class="col-6 col-md-3">
+      <app-form-field label="Fecha de fin" forId="pf-fin">
+        <input id="pf-fin" class="form-control" type="date" formControlName="fecha_fin" [class.is-invalid]="invalido('fecha_fin')" />
+      </app-form-field>
+    </div>
+    <div class="col-6 col-md-3 d-flex align-items-end">
+      <div class="form-check form-switch mb-2">
+        <input id="pf-activo" class="form-check-input" type="checkbox" role="switch" formControlName="activo" />
+        <label class="form-check-label" for="pf-activo">Plan activo</label>
+      </div>
+    </div>
+  </div>
+
+  <h4 class="h6 vital-eyebrow mt-3">EJERCICIOS</h4>
+  @if (cargandoCatalogo()) {
+    <app-loading-state mensaje="Cargando catálogo..." [spinner]="false" clase="text-secondary" />
+  } @else if (errorCatalogo()) {
+    <app-error-alert mensaje="No se pudo cargar el catálogo de ejercicios." clase="py-2" />
+  } @else {
+    <div formArrayName="ejercicios">
+      @for (fila of ejercicios.controls; track fila; let i = $index) {
+        <div class="row g-2 align-items-end border-top py-2" [formGroupName]="i">
+          <div class="col-12 col-md-6">
+            <span class="fw-bold">{{ fila.value.nombre }}</span>
+          </div>
+          <div class="col-5 col-md-2">
+            <label class="form-label small mb-0" [for]="'pf-s-' + i">Series</label>
+            <input [id]="'pf-s-' + i" class="form-control" type="number" min="1" inputmode="numeric" formControlName="series" [class.is-invalid]="fila.controls['series'].invalid" />
+          </div>
+          <div class="col-5 col-md-2">
+            <label class="form-label small mb-0" [for]="'pf-r-' + i">Repeticiones</label>
+            <input [id]="'pf-r-' + i" class="form-control" type="number" min="1" inputmode="numeric" formControlName="repeticiones" [class.is-invalid]="fila.controls['repeticiones'].invalid" />
+          </div>
+          <div class="col-2 text-end">
+            <button type="button" class="btn btn-bordo btn-sm" (click)="quitar(i)" [attr.aria-label]="'Quitar ' + fila.value.nombre"><i class="bi bi-trash"></i></button>
+          </div>
+        </div>
+      } @empty {
+        <p class="text-secondary small">Todavía no agregaste ejercicios.</p>
+      }
+    </div>
+    <div class="row g-2 mt-1">
+      <div class="col-12 col-sm-8">
+        <label class="form-label small mb-0" for="pf-agregar">Agregar ejercicio del catálogo</label>
+        <select id="pf-agregar" class="form-select" [value]="elegido()" #sel (change)="agregar(sel.value); sel.value = ''">
+          <option value="">Seleccionar ejercicio...</option>
+          @for (e of disponibles(); track e.id) { <option [value]="e.id">{{ e.nombre }}</option> }
+        </select>
+      </div>
+    </div>
+  }
+
+  @if (!plan()) {
+    <div class="form-check mt-3">
+      <input id="pf-email" class="form-check-input" type="checkbox" [checked]="enviarEmail()" (change)="enviarEmail.set(!enviarEmail())" />
+      <label class="form-check-label" for="pf-email">Enviar el plan por email al paciente al crearlo</label>
+    </div>
+  }
+
+  @if (error(); as err) { <app-error-alert [mensaje]="err" clase="mt-3 mb-0" /> }
+  <app-form-actions
+    [textoEnviar]="plan() ? 'Guardar cambios' : 'Crear plan'"
+    [cargando]="guardando()"
+    (cancelar)="cancelado.emit()"
+  />
+</form>

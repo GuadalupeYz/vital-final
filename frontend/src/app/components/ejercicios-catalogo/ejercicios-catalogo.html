@@ -1,0 +1,106 @@
+<section class="card vital-card p-3 p-md-4 mt-3" aria-labelledby="catalogo-titulo">
+  <div class="d-flex flex-wrap justify-content-between gap-2 align-items-center mb-3">
+    <h2 id="catalogo-titulo" class="h5 mb-0">Catálogo de ejercicios</h2>
+    @if (puedeEditar()) {
+      <button type="button" class="btn btn-crear" [disabled]="guardando() || !!pendienteEliminar()" (click)="abrirFormulario()">Nuevo ejercicio</button>
+    }
+  </div>
+  <p>Ejercicios reutilizables para los tratamientos. Los ejercicios asignados a planes no se pueden modificar ni eliminar.</p>
+  @if (exito()) { <div class="alert alert-success" role="status">{{ exito() }}</div> }
+  @if (errorOperacion(); as err) { <app-error-alert [mensaje]="err" /> }
+
+  <app-filter-bar
+    [formGroup]="filtros"
+    textoFiltrar="Filtrar ejercicios"
+    [mostrarLimpiar]="false"
+    [deshabilitado]="guardando() || !!pendienteEliminar()"
+    accionesClase="col-12 col-md-2 d-flex align-items-end"
+    (filtrar)="filtrar()"
+  >
+    <div class="col-12 col-md-5"><label for="ej-filtro-nombre" class="form-label">Nombre del ejercicio</label><input id="ej-filtro-nombre" class="form-control" formControlName="nombre" /></div>
+    <div class="col-12 col-md-5"><label for="ej-filtro-descripcion" class="form-label">Descripción del ejercicio</label><input id="ej-filtro-descripcion" class="form-control" formControlName="descripcion" /></div>
+  </app-filter-bar>
+
+  @if (mostrarFormulario()) {
+    <form [formGroup]="form" (ngSubmit)="guardar()" class="border rounded p-3 mb-3" novalidate>
+      <h3 class="h6">{{ editando() === null ? 'Crear ejercicio' : 'Editar ejercicio' }}</h3>
+      <fieldset [disabled]="guardando() || !!pendienteEliminar()">
+        <div class="mb-2">
+          <app-form-field label="Nombre" forId="ej-nombre">
+            <input id="ej-nombre" class="form-control" formControlName="nombre" maxlength="100" />
+          </app-form-field>
+        </div>
+        <div class="mb-2">
+          <app-form-field label="Descripción" forId="ej-descripcion">
+            <textarea id="ej-descripcion" class="form-control" formControlName="descripcion" maxlength="200"></textarea>
+          </app-form-field>
+        </div>
+        <div class="mb-2">
+          <app-form-field label="Instrucciones" forId="ej-instrucciones">
+            <textarea id="ej-instrucciones" class="form-control" formControlName="instrucciones"></textarea>
+          </app-form-field>
+        </div>
+        <div class="mb-2">
+          <app-form-field label="URL de imagen (opcional)" forId="ej-imagen">
+            <input id="ej-imagen" class="form-control" type="url" formControlName="imagen_url" maxlength="255" />
+          </app-form-field>
+        </div>
+        @if (form.invalid && form.touched) { <p class="text-danger" role="alert">Completá nombre, descripción e instrucciones; si cargás una imagen, usá una URL http o https válida. Nombre: hasta 100 caracteres; descripción: hasta 200.</p> }
+        <app-form-actions
+          textoEnviar="Guardar ejercicio"
+          textoCancelar="Cancelar edición"
+          alineacion="start"
+          clase=""
+          (cancelar)="cancelarFormulario()"
+        />
+      </fieldset>
+    </form>
+  }
+
+  @if (pendienteEliminar(); as ejercicio) {
+    <app-confirm-banner
+      titulo="Confirmar eliminación"
+      tituloId="confirmar-ejercicio"
+      [mensaje]="'¿Eliminar «' + ejercicio.nombre + '» del catálogo? Esta acción no se puede deshacer.'"
+      textoConfirmar="Confirmar eliminación"
+      textoCancelar="Cancelar eliminación"
+      [deshabilitado]="guardando()"
+      [pequeno]="false"
+      (confirmar)="confirmarEliminar()"
+      (cancelar)="cancelarEliminar()"
+    />
+  }
+
+  @if (guardando()) { <app-loading-state mensaje="Guardando cambios..." [spinner]="false" /> }
+  @if (cargando()) {
+    <app-loading-state mensaje="Cargando ejercicios..." [spinner]="false" />
+  } @else if (errorLista(); as err) {
+    <app-error-alert [mensaje]="err" [reintentable]="true" textoReintentar="Reintentar catálogo" [deshabilitado]="guardando()" (reintentar)="cargar()" />
+  } @else {
+    <app-table-card [conTarjeta]="false" tablaClase="">
+      <tr table-head><th>Nombre</th><th>Descripción</th><th>Instrucciones</th><th>Acciones</th></tr>
+      <ng-container table-body>
+        @for (ejercicio of ejercicios(); track ejercicio.id) {
+          <tr>
+            <td data-label="Nombre"><span class="d-inline-flex align-items-center gap-2"><app-ejercicio-imagen [url]="ejercicio.imagen_url" [alt]="ejercicio.nombre" [pequena]="true" /><span class="fw-bold">{{ ejercicio.nombre }}</span></span></td>
+            <td data-label="Descripción">{{ ejercicio.descripcion }}</td>
+            <td data-label="Instrucciones" style="white-space: pre-wrap">{{ ejercicio.instrucciones }}</td>
+            <td class="celda-acciones"><div class="acciones">
+              @if (puedeEditar()) { <button class="btn btn-olive btn-sm" [disabled]="guardando() || !!pendienteEliminar()" (click)="abrirFormulario(ejercicio)">Editar ejercicio</button> }
+              @if (puedeEliminar()) { <button class="btn btn-bordo btn-sm" [disabled]="guardando() || !!pendienteEliminar()" (click)="solicitarEliminar(ejercicio)">Eliminar ejercicio</button> }
+            </div></td>
+          </tr>
+        } @empty { <tr><td colspan="4" class="celda-vacia text-center">No se encontraron ejercicios.</td></tr> }
+      </ng-container>
+    </app-table-card>
+    <app-paginador
+      [page]="page()"
+      [pages]="pages()"
+      [total]="total()"
+      unidad="ejercicios"
+      [deshabilitado]="guardando() || !!pendienteEliminar()"
+      etiqueta="Paginación de ejercicios"
+      (cambiar)="cambiarPagina($event)"
+    />
+  }
+</section>

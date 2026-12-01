@@ -1,0 +1,75 @@
+<section class="mt-3" aria-label="Notas de evolución">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+    <h4 class="h6 vital-eyebrow mb-0"><i class="bi bi-journal-text me-1"></i>NOTAS DE EVOLUCIÓN</h4>
+    @if (editable() && !mostrarForm()) {
+      <button type="button" class="btn btn-outline-vital btn-sm" (click)="abrir()"><i class="bi bi-plus-lg"></i> Nueva nota</button>
+    }
+  </div>
+
+  @if (mostrarForm()) {
+    <form [formGroup]="form" (ngSubmit)="guardar()" class="panel-inline mb-3" novalidate>
+      <h5 class="h6">{{ editando() === null ? 'Nueva nota' : 'Editar nota' }}</h5>
+      <div class="row g-2">
+        <div class="col-12 col-sm-6">
+          <app-form-field label="Fecha" [forId]="'nota-fecha-' + planId()">
+            <input class="form-control" type="date" [id]="'nota-fecha-' + planId()" formControlName="fecha" [class.is-invalid]="form.controls.fecha.touched && form.controls.fecha.invalid" />
+          </app-form-field>
+        </div>
+        <div class="col-12 col-sm-6">
+          <app-form-field label="Progreso" [forId]="'nota-prog-' + planId()">
+            <select class="form-select" [id]="'nota-prog-' + planId()" formControlName="progreso">
+              <option value="">Sin indicar</option>
+              @for (p of progresos; track p.valor) { <option [value]="p.valor">{{ p.etiqueta }}</option> }
+            </select>
+          </app-form-field>
+        </div>
+        <div class="col-12">
+          <app-form-field
+            label="Contenido"
+            [forId]="'nota-cont-' + planId()"
+            error="El contenido de la nota es obligatorio."
+            [mostrarError]="form.controls.contenido.touched && form.controls.contenido.invalid"
+          >
+            <textarea class="form-control" rows="3" [id]="'nota-cont-' + planId()" formControlName="contenido" [class.is-invalid]="form.controls.contenido.touched && form.controls.contenido.invalid"></textarea>
+          </app-form-field>
+        </div>
+      </div>
+      @if (errorForm(); as err) { <app-error-alert [mensaje]="err" clase="mt-2 mb-0" /> }
+      <app-form-actions textoEnviar="Guardar nota" [cargando]="guardando()" (cancelar)="cancelar()" />
+    </form>
+  }
+
+  @if (pendienteEliminar(); as n) {
+    <app-confirm-banner
+      [mensaje]="'¿Eliminar la nota del ' + n.fecha + '? Esta acción no se puede deshacer.'"
+      textoConfirmar="Eliminar nota"
+      [deshabilitado]="guardando()"
+      (confirmar)="confirmarEliminar()"
+      (cancelar)="pendienteEliminar.set(null)"
+    />
+  }
+
+  @if (cargando()) {
+    <app-loading-state mensaje="Cargando notas..." [spinner]="false" clase="text-secondary mb-0" />
+  } @else if (error(); as err) {
+    <app-error-alert [mensaje]="err" [reintentable]="true" clase="py-2" (reintentar)="cargar()" />
+  } @else {
+    @for (nota of notas(); track nota.id) {
+      <article class="border-top py-2">
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+          <span class="fw-bold small">{{ nota.fecha }}</span>
+          @if (nota.progreso) { <app-status-badge [variante]="nota.progreso" /> }
+        </div>
+        <p class="mb-1 pre-line texto-corto">{{ nota.contenido }}</p>
+        @if (editable()) {
+          <div class="acciones">
+            <button type="button" class="btn btn-olive btn-sm" (click)="abrir(nota)">Editar</button>
+            <button type="button" class="btn btn-bordo btn-sm" (click)="pendienteEliminar.set(nota)">Eliminar</button>
+          </div>
+        }
+      </article>
+    } @empty {
+      <p class="text-secondary mb-0">Todavía no hay notas de evolución en este plan.</p>
+    }
+  }
+</section>

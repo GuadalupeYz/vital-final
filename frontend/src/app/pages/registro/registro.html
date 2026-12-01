@@ -1,0 +1,94 @@
+<app-auth-layout
+  titulo="Crear cuenta"
+  subtitulo="Completá tus datos para registrarte como paciente. Tu cuenta quedará en espera de validación: un empleado la habilitará en tu primera visita."
+  pieTexto="¿Ya tenés cuenta?"
+  pieBoton="Iniciar sesión"
+  pieLink="/login"
+>
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="row g-3">
+      <div class="col-12 col-sm-6">
+        <app-form-field
+          label="Nombre"
+          forId="r-nombre"
+          labelClase="fw-bold"
+          [error]="form.controls.nombre.hasError('required') ? 'El nombre es obligatorio.' : 'Máximo 50 caracteres.'"
+          [mostrarError]="invalid('nombre')"
+        >
+          <input class="form-control" id="r-nombre" type="text" placeholder="Nombre" autocomplete="given-name" formControlName="nombre" [class.is-invalid]="invalid('nombre')" />
+        </app-form-field>
+      </div>
+      <div class="col-12 col-sm-6">
+        <app-form-field
+          label="Apellido"
+          forId="r-apellido"
+          labelClase="fw-bold"
+          [error]="form.controls.apellido.hasError('required') ? 'El apellido es obligatorio.' : 'Máximo 49 caracteres.'"
+          [mostrarError]="invalid('apellido')"
+        >
+          <input class="form-control" id="r-apellido" type="text" placeholder="Apellido" autocomplete="family-name" formControlName="apellido" [class.is-invalid]="invalid('apellido')" />
+        </app-form-field>
+      </div>
+      <div class="col-12 col-sm-6">
+        <app-form-field
+          label="DNI"
+          forId="r-dni"
+          labelClase="fw-bold"
+          [error]="form.controls.dni.hasError('required') ? 'El DNI es obligatorio.' : 'Ingresá 7 u 8 dígitos, sin puntos.'"
+          [mostrarError]="invalid('dni')"
+        >
+          <input class="form-control" id="r-dni" type="text" placeholder="Sin puntos" inputmode="numeric" formControlName="dni" [class.is-invalid]="invalid('dni')" />
+        </app-form-field>
+      </div>
+      <div class="col-12 col-sm-6">
+        <app-form-field
+          label="Teléfono"
+          forId="r-telefono"
+          labelClase="fw-bold"
+          [error]="form.controls.telefono.hasError('required') ? 'El teléfono es obligatorio.' : 'Ingresá entre 8 y 15 dígitos.'"
+          [mostrarError]="invalid('telefono')"
+        >
+          <input class="form-control" id="r-telefono" type="tel" placeholder="Ej: 2615551234" inputmode="tel" autocomplete="tel" formControlName="telefono" [class.is-invalid]="invalid('telefono')" />
+        </app-form-field>
+      </div>
+      <div class="col-12">
+        <app-form-field
+          label="Email"
+          forId="r-email"
+          labelClase="fw-bold"
+          [error]="form.controls.email.hasError('required') ? 'El email es obligatorio.' : 'Ingresá un email válido.'"
+          [mostrarError]="invalid('email')"
+        >
+          <input class="form-control" id="r-email" type="email" placeholder="tu@email.com" autocomplete="email" formControlName="email" [class.is-invalid]="invalid('email')" />
+        </app-form-field>
+      </div>
+      <div class="col-12 col-sm-6">
+        <app-form-field
+          label="Contraseña"
+          forId="r-pass"
+          labelClase="fw-bold"
+          [error]="form.controls.contrasena.hasError('required') ? 'La contraseña es obligatoria.' : 'Debe tener al menos 4 caracteres.'"
+          [mostrarError]="invalid('contrasena')"
+        >
+          <input class="form-control" id="r-pass" type="password" placeholder="Contraseña" autocomplete="new-password" formControlName="contrasena" [class.is-invalid]="invalid('contrasena')" />
+        </app-form-field>
+      </div>
+      <div class="col-12 col-sm-6">
+        <app-form-field
+          label="Confirmar"
+          forId="r-pass2"
+          labelClase="fw-bold"
+          [error]="invalid('confirmar') ? 'Confirmá la contraseña.' : 'Las contraseñas no coinciden.'"
+          [mostrarError]="invalid('confirmar') || mismatch()"
+        >
+          <input class="form-control" id="r-pass2" type="password" placeholder="Repetí la contraseña" autocomplete="new-password" formControlName="confirmar" [class.is-invalid]="invalid('confirmar') || mismatch()" />
+        </app-form-field>
+      </div>
+    </div>
+    @if (error(); as err) {
+      <app-error-alert [mensaje]="err" clase="mt-3 mb-0" />
+    }
+    <button class="btn btn-turquesa btn-lg w-100 mt-4" type="submit" [disabled]="loading()">{{ loading() ? 'Creando cuenta...' : 'Crear cuenta' }}</button>
+  </form>
+  <ng-container marca-texto>Tu cuenta queda <strong>pendiente de validación</strong> antes de habilitarse.</ng-container>
+</app-auth-layout>

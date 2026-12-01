@@ -1,0 +1,12 @@
+from .paciente import Paciente as PacienteModel
+from .ficha import Ficha as FichaModel
+from .plan import Plan as PlanModel
+from .profesional import Profesional as ProfesionalModel
+from .admin import Admin as AdminModel
+from .notificacion import Notificacion as NotificacionModel
+from .usuario import Usuario as UsuarioModel
+from .especialidad import Especialidad as EspecialidadModel
+from .turno import Turno as TurnoModel
+from .plan_ejercicio import PlanEjercicio as PlanEjercicioModel
+from .ejercicio import Ejercicio as EjercicioModel
+from .nota import Nota as NotaModel

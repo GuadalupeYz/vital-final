@@ -1,0 +1,27 @@
+<div class="container py-4">
+  <app-page-header
+    titulo="Mis planes"
+    subtitulo="Tus tratamientos, del más reciente al más antiguo."
+    [centrado]="true"
+    tituloClase="h3 vital-title mb-1"
+    [subtituloSecundario]="true"
+  />
+
+  @if (cargando()) {
+    <app-loading-state mensaje="Cargando tus planes..." [centrado]="true" />
+  } @else if (bloqueo(); as b) {
+    <app-aviso-acceso [motivo]="b.motivo" [motivoSuspension]="b.motivo_suspension" />
+  } @else if (error(); as err) {
+    <app-error-alert [mensaje]="err" [reintentable]="true" (reintentar)="cargar()" />
+  } @else {
+    @for (plan of planes(); track plan.id; let i = $index) {
+      <app-plan-card [plan]="plan" [destacado]="i === 0 && page() === 1" />
+    } @empty {
+      <div class="card vital-card p-4 text-center">
+        <i class="bi bi-clipboard2 fs-1 text-secondary"></i>
+        <p class="mb-0">Todavía no tenés planes asignados. Cuando tu profesional cree uno, lo vas a ver acá.</p>
+      </div>
+    }
+    @if (pages() > 1) { <app-paginador [page]="page()" [pages]="pages()" [total]="total()" etiqueta="Paginación de planes" (cambiar)="cambiarPagina($event)" /> }
+  }
+</div>

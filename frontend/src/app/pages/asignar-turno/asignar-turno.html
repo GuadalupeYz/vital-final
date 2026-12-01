@@ -1,0 +1,40 @@
+<div class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-12 col-lg-7">
+      <app-page-header titulo="ASIGNAR TURNO" subtitulo="Asigná un nuevo turno a un paciente." [centrado]="true" tituloClase="fw-bold h2" />
+      <form [formGroup]="form" (ngSubmit)="guardar()" class="card vital-card p-3 p-md-5" novalidate>
+        <div class="mb-3">
+          <app-form-field label="Paciente" forId="a-paciente" error="Elegí un paciente." [mostrarError]="invalido('paciente_id')">
+            <select class="form-select" id="a-paciente" formControlName="paciente_id" [class.is-invalid]="invalido('paciente_id')">
+              <option value="">{{ cargando() ? 'Cargando pacientes...' : 'Seleccionar paciente' }}</option>
+              @for (p of pacientes(); track p.id) { <option [value]="p.id">{{ p.nombre }}@if (p.usuario.dni) { · {{ p.usuario.dni }} }</option> }
+            </select>
+          </app-form-field>
+        </div>
+        <div class="mb-3">
+          <app-form-field
+            label="Fecha"
+            forId="a-fecha"
+            error="Elegí una fecha."
+            [mostrarError]="invalido('fecha')"
+            ayuda="El sistema registra la fecha del turno (no la hora)."
+          >
+            <input class="form-control" id="a-fecha" type="date" formControlName="fecha" [min]="minimo" [class.is-invalid]="invalido('fecha')" />
+          </app-form-field>
+        </div>
+        @if (exito()) { <div class="alert alert-success" role="status">{{ exito() }}</div> }
+        @if (error(); as err) { <app-error-alert [mensaje]="err" /> }
+        <app-form-actions
+          textoEnviar="Asignar turno"
+          textoCargando="Asignando..."
+          textoCancelar="Volver al panel"
+          cancelarClase="btn-bordo"
+          cancelarLink="/panel-admin"
+          [cargando]="guardando()"
+          [deshabilitado]="cargando()"
+          clase="mt-2"
+        />
+      </form>
+    </div>
+  </div>
+</div>

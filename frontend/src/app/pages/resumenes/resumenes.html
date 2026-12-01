@@ -1,0 +1,109 @@
+<div class="container py-4">
+  <app-page-header titulo="RESÚMENES INTELIGENTES" subtitulo="Indicadores del centro calculados en el servidor y explicados en lenguaje natural." />
+
+  <!-- Especialidad más demandada -->
+  <app-resumen-card
+    titulo="ESPECIALIDAD MÁS DEMANDADA"
+    tituloId="r-esp"
+    descripcion="Fichas y planes por especialidad en todo el centro."
+    [cargando]="estados().especialidad.cargando"
+    [error]="estados().especialidad.error"
+    [resultado]="estados().especialidad.resultado"
+    (generar)="generarEspecialidad()"
+  >
+    @if (estados().especialidad.resultado; as r) {
+      <p class="mb-2"><span class="text-secondary">Más demandada: </span><strong style="color: var(--vital-teal)">{{ r.datos['mas_demandada'] || '—' }}</strong>
+        · {{ plural(r.datos['total_fichas'], 'ficha', 'fichas') }} · {{ plural(r.datos['total_planes'], 'plan', 'planes') }}</p>
+      <app-table-card [conTarjeta]="false">
+        <tr table-head><th>ESPECIALIDAD</th><th>PROFESIONALES</th><th>FICHAS</th><th>PLANES</th></tr>
+        <ng-container table-body>
+          @for (e of lista(r.datos['especialidades']); track e.especialidad) {
+            <tr>
+              <td data-label="Especialidad"><span class="fw-bold">{{ e.especialidad }}</span></td>
+              <td data-label="Profesionales">{{ e.profesionales }}</td>
+              <td data-label="Fichas">{{ e.fichas }}</td>
+              <td data-label="Planes">{{ e.planes }}</td>
+            </tr>
+          } @empty { <tr><td colspan="4" class="celda-vacia text-center">Sin datos.</td></tr> }
+        </ng-container>
+      </app-table-card>
+    }
+  </app-resumen-card>
+
+  <!-- Pacientes estancados -->
+  <app-resumen-card
+    titulo="PACIENTES ESTANCADOS"
+    tituloId="r-est"
+    descripcion="Pacientes con plan activo sin notas recientes o sin mejoras registradas."
+    botonColClase="col-6 col-md-auto"
+    [cargando]="estados().estancados.cargando"
+    [error]="estados().estancados.error"
+    [resultado]="estados().estancados.resultado"
+    (generar)="generarEstancados()"
+  >
+    <div controles class="col-6 col-md-2">
+      <label class="form-label" for="r-dias">Días sin notas</label>
+      <input id="r-dias" class="form-control" type="number" min="1" max="365" inputmode="numeric" [ngModel]="dias()" (ngModelChange)="dias.set($event)" />
+    </div>
+    @if (estados().estancados.resultado; as r) {
+      <p class="mb-2"><span class="text-secondary">Estancados: </span><strong style="color: var(--vital-teal)">{{ r.datos['cantidad_estancados'] }}</strong>
+        de {{ plural(r.datos['total_con_plan_activo'], 'paciente', 'pacientes') }} con plan activo (corte: {{ plural(r.datos['dias'], 'día', 'días') }})</p>
+      <app-table-card [conTarjeta]="false">
+        <tr table-head><th>PACIENTE</th><th>PLAN</th><th>PROFESIONAL</th><th>ÚLTIMA NOTA</th><th>DÍAS SIN NOTAS</th><th>MOTIVOS</th></tr>
+        <ng-container table-body>
+          @for (p of lista(r.datos['pacientes']); track p.paciente_id) {
+            <tr>
+              <td data-label="Paciente"><span class="fw-bold">{{ p.nombre }}</span></td>
+              <td data-label="Plan">{{ p.plan }}</td>
+              <td data-label="Profesional">{{ p.profesional }}</td>
+              <td data-label="Última nota">{{ p.ultima_nota ? fecha(p.ultima_nota) : 'Sin notas' }}</td>
+              <td data-label="Días sin notas">{{ p.dias_sin_notas ?? '—' }}</td>
+              <td data-label="Motivos"><span>@for (m of lista(p.motivos); track m) { <span class="chip">{{ motivo(m) }}</span> }</span></td>
+            </tr>
+          } @empty { <tr><td colspan="6" class="celda-vacia text-center">No hay pacientes estancados.</td></tr> }
+        </ng-container>
+      </app-table-card>
+    }
+  </app-resumen-card>
+
+  <!-- Informe mensual -->
+  <app-resumen-card
+    titulo="INFORME MENSUAL DE PROFESIONALES"
+    tituloId="r-inf"
+    descripcion="Actividad de cada profesional en el mes elegido."
+    textoBoton="Generar informe"
+    [cargando]="estados().informe.cargando"
+    [error]="estados().informe.error"
+    [resultado]="estados().informe.resultado"
+    (generar)="generarInforme()"
+  >
+    <div controles class="col-12 col-md-3">
+      <label class="form-label" for="r-mes">Mes</label>
+      <input id="r-mes" class="form-control w-100" type="month" [ngModel]="mes()" (ngModelChange)="mes.set($event)" />
+    </div>
+    @if (estados().informe.resultado; as r) {
+      <p class="mb-2 text-secondary">Mes analizado: <strong>{{ mesLegible(r.datos['mes']) }}</strong></p>
+      <app-table-card [conTarjeta]="false" tablaClase="mb-3">
+        <tr table-head><th>PROFESIONAL</th><th>TIPO</th><th>ESPECIALIDADES</th><th>FICHAS NUEVAS</th><th>PLANES</th><th>NOTAS</th><th>PACIENTES ACTIVOS</th></tr>
+        <ng-container table-body>
+          @for (p of lista(r.datos['profesionales']); track p.profesional_id) {
+            <tr>
+              <td data-label="Profesional"><span class="fw-bold">{{ p.nombre }}</span></td>
+              <td data-label="Tipo">{{ tipo(p.tipo) }}</td>
+              <td data-label="Especialidades">{{ texto(p.especialidades) }}</td>
+              <td data-label="Fichas nuevas">{{ p.fichas_nuevas }}</td>
+              <td data-label="Planes">{{ p.planes_creados }}</td>
+              <td data-label="Notas">{{ p.notas_cargadas }}</td>
+              <td data-label="Pacientes activos">{{ p.pacientes_activos }}</td>
+            </tr>
+          } @empty { <tr><td colspan="7" class="celda-vacia text-center">Sin actividad registrada.</td></tr> }
+        </ng-container>
+      </app-table-card>
+      @if (totales(r.datos['totales']).length) {
+        <p class="mb-0 small">
+          @for (t of totales(r.datos['totales']); track t.clave) { <span class="chip">{{ t.clave }}: {{ t.valor }}</span> }
+        </p>
+      }
+    }
+  </app-resumen-card>
+</div>

@@ -1,0 +1,10 @@
+Se ha iniciado sesión en tu cuenta
+
+Hola,
+
+Te informamos que se ha detectado un inicio de sesión en tu cuenta de nuestra clínica.
+
+Si no fuiste vos, te recomendamos cambiar tu contraseña de inmediato.
+
+Saludos,
+El equipo de la clínica
